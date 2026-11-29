@@ -323,8 +323,9 @@
                         });
                     });
                 });
-                if (sKey === 'russian' && !subj.vocabularyWords) {
-                    subj.vocabularyWords = [];
+                if (sKey === 'russian') {
+                    if (!subj.vocabularyWords) subj.vocabularyWords = [];
+                    if (!subj.orthoepyWords) subj.orthoepyWords = [];
                 }
             });
             return data;
@@ -355,11 +356,15 @@
                     const solvedMap = savedState.solved || {};
                     const favMap = savedState.favorites || {};
                     const vocabMap = savedState.vocabulary || {};
+                    const orthoepyMap = savedState.orthoepy || {};
 
                     Object.keys(serverData.subjects).forEach(sKey => {
                         const subj = serverData.subjects[sKey];
                         if (vocabMap[sKey]) {
                             subj.vocabularyWords = vocabMap[sKey];
+                        }
+                        if (orthoepyMap[sKey]) {
+                            subj.orthoepyWords = orthoepyMap[sKey];
                         }
                         if (subj.sections) {
                             subj.sections.forEach(sec => {
@@ -394,10 +399,12 @@
             const solvedMap = {};
             const favMap = {};
             const vocabMap = {};
+            const orthoepyMap = {};
 
             Object.keys(appData.subjects).forEach(sKey => {
                 const subj = appData.subjects[sKey];
                 vocabMap[sKey] = subj.vocabularyWords || [];
+                orthoepyMap[sKey] = subj.orthoepyWords || [];
                 subj.sections.forEach(sec => {
                     sec.tasks.forEach(task => {
                         task.subtopics.forEach(st => {
@@ -413,7 +420,8 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify({
                 solved: solvedMap,
                 favorites: favMap,
-                vocabulary: vocabMap
+                vocabulary: vocabMap,
+                orthoepy: orthoepyMap
             }));
             render();
         }
@@ -470,6 +478,46 @@
             st.favorites = st.favorites.filter(f => f.id !== favId);
             saveState();
             showToast("Задание удалено из избранного");
+        }
+
+        // Orthoepy Words management inside Russian Task 4
+        function addOrthoepyWord() {
+            const inputElem = document.getElementById('orthoepy-word-input');
+            if (!inputElem) return;
+            const rawWord = inputElem.value.trim();
+            if (!rawWord) return;
+
+            const subj = appData.subjects['russian'];
+            if (!subj.orthoepyWords) subj.orthoepyWords = [];
+
+            subj.orthoepyWords.push({ id: genId('orth'), word: rawWord });
+            subj.orthoepyWords.sort((a, b) => a.word.localeCompare(b.word, 'ru'));
+            
+            inputElem.value = '';
+            saveState();
+            showToast("Слово с ударением добавлено!");
+        }
+
+        function removeOrthoepyWord(wordId) {
+            const subj = appData.subjects['russian'];
+            if (!subj || !subj.orthoepyWords) return;
+            subj.orthoepyWords = subj.orthoepyWords.filter(w => w.id !== wordId);
+            saveState();
+            showToast("Слово удалено из словарика");
+        }
+
+        function formatOrthoepyWord(wordStr) {
+            let html = '';
+            for (let i = 0; i < wordStr.length; i++) {
+                let char = wordStr[i];
+                if (char === char.toUpperCase() && char !== char.toLowerCase()) {
+                    const lowerChar = char.toLowerCase();
+                    html += `<span class="text-emerald-400 font-bold">${escapeHtml(lowerChar)}\u0301</span>`;
+                } else {
+                    html += escapeHtml(char);
+                }
+            }
+            return html;
         }
 
         // Vocabulary Words management inside Russian Task 9
@@ -602,7 +650,7 @@
         }
 
         function resetAllProgress() {
-            if (confirm("Сбросить весь прогресс, избранное и словарные слова?")) {
+            if (confirm("Сбросить весь прогресс, избранное, орфоэпический и орфографический словари?")) {
                 localStorage.removeItem(STORAGE_KEY);
                 loadData();
                 showToast("Прогресс сброшен");
@@ -913,6 +961,59 @@
                         `;
                     });
 
+                    // Integrated Orthoepy Words section strictly inside Russian Task 4
+                    let russianTask4OrthoepyHtml = '';
+                    if (activeSubjectKey === 'russian' && task.number === 4) {
+                        const orthoepyWords = currentSubj.orthoepyWords || [];
+                        let orthoepyListHtml = '';
+                        
+                        if (orthoepyWords.length > 0) {
+                            orthoepyWords.forEach((item, index) => {
+                                orthoepyListHtml += `
+                                    <div class="flex items-center justify-between bg-gray-900/90 border border-gray-800 px-3 py-2 rounded-xl text-xs hover:border-gray-700 transition">
+                                        <span class="font-medium text-gray-400">${index + 1}. <span class="text-gray-100 text-sm tracking-wide ml-1">${formatOrthoepyWord(item.word)}</span></span>
+                                        <button onclick="removeOrthoepyWord('${item.id}')" class="text-gray-500 hover:text-red-400 transition ml-2" title="Удалить слово">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                        </button>
+                                    </div>
+                                `;
+                            });
+                        } else {
+                            orthoepyListHtml = `<p class="col-span-full text-xs text-gray-500 italic py-1">Словарь ударений пуст. Введите слово, выделив заглавной буквой ударную гласную (например: <span class="text-gray-300 not-italic">мил<span class="text-emerald-400 font-bold">а́</span></span> — введите <code class="text-gray-400">милА</code>).</p>`;
+                        }
+
+                        russianTask4OrthoepyHtml = `
+                            <div class="px-6 py-4 bg-emerald-950/10 border-t border-gray-800/80 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                        <span class="text-xs font-bold text-white">Орфоэпический словарик для 4 задания</span>
+                                    </div>
+                                    <span class="text-[11px] text-gray-400">В словарике: <strong class="text-emerald-400">${orthoepyWords.length}</strong></span>
+                                </div>
+                                
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input type="text" id="orthoepy-word-input" placeholder="Добавить слово с ударением (например: милА)..." 
+                                        onkeydown="if(event.key==='Enter') addOrthoepyWord()"
+                                        class="flex-grow bg-gray-900 border border-gray-700/80 rounded-xl px-3.5 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition">
+                                    <button onclick="addOrthoepyWord()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl transition shadow whitespace-nowrap">
+                                        + Добавить слово
+                                    </button>
+                                </div>
+
+                                <details class="group bg-gray-900/50 border border-gray-800 rounded-xl overflow-hidden">
+                                    <summary class="px-4 py-2.5 text-xs font-semibold text-gray-300 cursor-pointer flex items-center justify-between hover:bg-gray-900/80 transition select-none">
+                                        <span>Раскрыть орфоэпический словарик (${orthoepyWords.length} шт. • по алфавиту)</span>
+                                        <svg class="w-4 h-4 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                                    </summary>
+                                    <div class="p-3 border-t border-gray-800 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+                                        ${orthoepyListHtml}
+                                    </div>
+                                </details>
+                            </div>
+                        `;
+                    }
+
                     // Integrated Vocabulary Words section strictly inside Russian Task 9
                     let russianTask9VocabHtml = '';
                     if (activeSubjectKey === 'russian' && task.number === 9) {
@@ -944,7 +1045,7 @@
                                     <span class="text-[11px] text-gray-400">В словаре: <strong class="text-amber-400">${vocabWords.length}</strong></span>
                                 </div>
                                 
-                                <div class="flex gap-2">
+                                <div class="flex flex-col sm:flex-row gap-2">
                                     <input type="text" id="vocab-word-input" placeholder="Добавить слово (например: вИнегрет)..." 
                                         onkeydown="if(event.key==='Enter') addVocabularyWord()"
                                         class="flex-grow bg-gray-900 border border-gray-700/80 rounded-xl px-3.5 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition">
@@ -990,6 +1091,7 @@
                                 <div class="text-right pr-6">РЕШЕНО / ПРОЦЕНТ</div>
                             </div>
                             ${subtopicsRows}
+                            ${russianTask4OrthoepyHtml}
                             ${russianTask9VocabHtml}
                             <div class="px-6 py-2.5 bg-gray-900/40 border-t border-gray-800 flex justify-between items-center text-xs font-medium text-gray-400">
                                 <span>ИТОГО ПО БЛОКУ</span>
