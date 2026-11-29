@@ -1527,9 +1527,26 @@
                   "id": "mathematics-5-sub-2",
                   "name": "Зависимые события",
                   "total": 142,
-                  "solved": 0,
+                  "solved": 38,
                   "input_max": 142,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mx1lcv61wkm1",
+                      "url": "https://100points.ru/bank/ege/math/task-43652/"
+                    },
+                    {
+                      "id": "fav-mx1ld4tatpob",
+                      "url": "https://100points.ru/bank/ege/math/task-43618/"
+                    },
+                    {
+                      "id": "fav-mx1lhohk662c",
+                      "url": "https://100points.ru/bank/ege/math/task-43617/"
+                    },
+                    {
+                      "id": "fav-mx1ngw1zj0qe",
+                      "url": "https://100points.ru/bank/ege/math/task-43605/"
+                    }
+                  ]
                 }
               ],
               "subtopics_total": 232
