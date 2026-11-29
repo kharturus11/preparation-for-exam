@@ -1264,7 +1264,8 @@
           ]
         }
       ],
-      "vocabularyWords": []
+      "vocabularyWords": [],
+      "orthoepyWords": []
     },
     "mathematics": {
       "id": "mathematics",
@@ -2137,7 +2138,8 @@
           ]
         }
       ],
-      "vocabularyWords": []
+      "vocabularyWords": [],
+      "orthoepyWords": []
     },
     "informatics": {
       "id": "informatics",
@@ -2936,7 +2938,8 @@
           ]
         }
       ],
-      "vocabularyWords": []
+      "vocabularyWords": [],
+      "orthoepyWords": []
     },
     "russian": {
       "id": "russian",
@@ -3920,8 +3923,130 @@
           "word": "шАрфы"
         }
       ],
-      "compatibilityPhrases": [],
-      "pleonasmPhrases": []
+      "compatibilityPhrases": [
+        {
+          "id": "compat-mx25civhl7hi",
+          "text": "быстрый рост"
+        },
+        {
+          "id": "compat-mx25bkq1ubsy",
+          "text": "вызвать реакцию"
+        },
+        {
+          "id": "compat-mx25gudln8ft",
+          "text": "выражать благодарность"
+        },
+        {
+          "id": "compat-mx25ifo0uuab",
+          "text": "загладить вину"
+        },
+        {
+          "id": "compat-mx25ds5v0lj2",
+          "text": "играть большую роль"
+        },
+        {
+          "id": "compat-mx25goudmnv9",
+          "text": "идти в ногу со временем"
+        },
+        {
+          "id": "compat-mx25ib0qquc0",
+          "text": "иметь важное значение"
+        },
+        {
+          "id": "compat-mx25dvomyvtl",
+          "text": "иметь значение"
+        },
+        {
+          "id": "compat-mx25g6cl9jz0",
+          "text": "имеющиеся недостатки"
+        },
+        {
+          "id": "compat-mx25jkaiz131",
+          "text": "насупить шалашиком брови"
+        },
+        {
+          "id": "compat-mx25g1wwo7cm",
+          "text": "одержать победу"
+        },
+        {
+          "id": "compat-mx25h31coazh",
+          "text": "оказывать влияние"
+        },
+        {
+          "id": "compat-mx25h811k5oc",
+          "text": "оказывать воздействие"
+        },
+        {
+          "id": "compat-mx25gz9f8w2m",
+          "text": "опасность миновала"
+        },
+        {
+          "id": "compat-mx25fc09fo6f",
+          "text": "отказаться наотрез"
+        },
+        {
+          "id": "compat-mx25fi6xwlai",
+          "text": "первостепенное значение"
+        },
+        {
+          "id": "compat-mx25i2yjd8a6",
+          "text": "предложить руку и сердце"
+        },
+        {
+          "id": "compat-mx25dbmqxzt3",
+          "text": "производить впечатление"
+        },
+        {
+          "id": "compat-mx25do264hlx",
+          "text": "произошел случай"
+        },
+        {
+          "id": "compat-mx25cgig3428",
+          "text": "стремительный рост"
+        },
+        {
+          "id": "compat-mx25d82gdnxh",
+          "text": "уделять внимание"
+        }
+      ],
+      "pleonasmPhrases": [
+        {
+          "id": "pleon-mx25ej6jvi2l",
+          "text": "ВЕДУЩИЙ лейтмотив (от немецкого \"ведущий мотив\")"
+        },
+        {
+          "id": "pleon-mx25hs0dpqeu",
+          "text": "НАРОДНЫЙ фольклор (фольклор – передаваемое народное творчество)"
+        },
+        {
+          "id": "pleon-mx25e1g8bah6",
+          "text": "ОЧЕНЬ оптимальные сроки"
+        },
+        {
+          "id": "pleon-mx25c345j7mh",
+          "text": "ПЕРЕДОВОЙ авангард (авангард – передовой отряд)"
+        },
+        {
+          "id": "pleon-mx25fxoqriq9",
+          "text": "период ВРЕМЕНИ (период – какой-то промежуток времени)"
+        },
+        {
+          "id": "pleon-mx25gilkhwxm",
+          "text": "пернатые ПТИЦЫ"
+        },
+        {
+          "id": "pleon-mx25czwknvso",
+          "text": "прейскурант ЦЕН (прейскурант – список товаров с обозначенными ценами)"
+        },
+        {
+          "id": "pleon-mx25ixbbwwuh",
+          "text": "СЕЛЕКТИВНЫЙ отбор (селективный – от латинского \"выбор, отбор\")"
+        },
+        {
+          "id": "pleon-mx25f1yhphw7",
+          "text": "ЦЕЛЬНЫЙ монолит (монолит – что-то цельное, слитое в единый массив)"
+        }
+      ]
     }
   }
 }
