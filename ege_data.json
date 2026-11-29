@@ -3428,7 +3428,249 @@
           ]
         }
       ],
-      "vocabularyWords": []
+      "vocabularyWords": [
+        {
+          "id": "vocab-mx21o7auxgc7",
+          "word": "абИтуриент"
+        },
+        {
+          "id": "vocab-mx21k9fxcllm",
+          "word": "абОнемент"
+        },
+        {
+          "id": "vocab-mx21la6b5cvx",
+          "word": "аквамАрин"
+        },
+        {
+          "id": "vocab-mx21m4ds1em0",
+          "word": "аккомпАнемент"
+        },
+        {
+          "id": "vocab-mx21peqcfo2o",
+          "word": "аккОмпанемент"
+        },
+        {
+          "id": "vocab-mx21ngcyuxo0",
+          "word": "аннОтация"
+        },
+        {
+          "id": "vocab-mx21oyl964ob",
+          "word": "апЕллировать"
+        },
+        {
+          "id": "vocab-mx21npayzdv5",
+          "word": "аспИрант"
+        },
+        {
+          "id": "vocab-mx21o28jim6j",
+          "word": "афОризм"
+        },
+        {
+          "id": "vocab-mx21kz5u1jl4",
+          "word": "брошЮра"
+        },
+        {
+          "id": "vocab-mx21ekpspfln",
+          "word": "бюллЕтень"
+        },
+        {
+          "id": "vocab-mx21f1wddvlr",
+          "word": "гАлактика"
+        },
+        {
+          "id": "vocab-mx21hy15v27i",
+          "word": "гАрнизон"
+        },
+        {
+          "id": "vocab-mx21hgdok1g1",
+          "word": "гИпотетический"
+        },
+        {
+          "id": "vocab-mx21olin5qqa",
+          "word": "деклАрация"
+        },
+        {
+          "id": "vocab-mx21fss95k76",
+          "word": "жЮри"
+        },
+        {
+          "id": "vocab-mx21er10fq9q",
+          "word": "инЕй"
+        },
+        {
+          "id": "vocab-mx21jctjzxgu",
+          "word": "интеллИгент"
+        },
+        {
+          "id": "vocab-mx21hq8f2wq4",
+          "word": "кОлдун"
+        },
+        {
+          "id": "vocab-mx21ob35wpgf",
+          "word": "кОмендант"
+        },
+        {
+          "id": "vocab-mx21iihtemok",
+          "word": "кОммерсант"
+        },
+        {
+          "id": "vocab-mx21nl2i3pno",
+          "word": "кОмпромисс"
+        },
+        {
+          "id": "vocab-mx21nsf3iumm",
+          "word": "кОнфорка"
+        },
+        {
+          "id": "vocab-mx21idnm3cdp",
+          "word": "кОпошиться"
+        },
+        {
+          "id": "vocab-mx21n8t9ppoq",
+          "word": "лОтерея"
+        },
+        {
+          "id": "vocab-mx21n334qjfr",
+          "word": "мАнсарда"
+        },
+        {
+          "id": "vocab-mx21juwlhdow",
+          "word": "мЕридиан"
+        },
+        {
+          "id": "vocab-mx21n5vcrr8x",
+          "word": "мОраторий"
+        },
+        {
+          "id": "vocab-mx21nw578cs9",
+          "word": "мОтив"
+        },
+        {
+          "id": "vocab-mx21jkm8l7v3",
+          "word": "обАяние"
+        },
+        {
+          "id": "vocab-mx21lmzbv8t6",
+          "word": "орАнжерея"
+        },
+        {
+          "id": "vocab-mx21kqr826mb",
+          "word": "Орнамент"
+        },
+        {
+          "id": "vocab-mx21f8i1nkzm",
+          "word": "пАлисадник"
+        },
+        {
+          "id": "vocab-mx21fydjhpxg",
+          "word": "парашЮт"
+        },
+        {
+          "id": "vocab-mx21lkcnd9sa",
+          "word": "пижОн"
+        },
+        {
+          "id": "vocab-mx21jxyhv9dz",
+          "word": "плОвчиха"
+        },
+        {
+          "id": "vocab-mx21fkpu0b56",
+          "word": "подрАжание"
+        },
+        {
+          "id": "vocab-mx21g350si04",
+          "word": "порОсль"
+        },
+        {
+          "id": "vocab-mx21mp55dc4i",
+          "word": "порОсль"
+        },
+        {
+          "id": "vocab-mx21j3qyivv7",
+          "word": "расчЕска"
+        },
+        {
+          "id": "vocab-mx21ed6y0ahw",
+          "word": "рЕцензия"
+        },
+        {
+          "id": "vocab-mx21ipz5lzih",
+          "word": "рОсток"
+        },
+        {
+          "id": "vocab-mx21jnnrmf7a",
+          "word": "скАчи"
+        },
+        {
+          "id": "vocab-mx21gps1njp1",
+          "word": "скАчок"
+        },
+        {
+          "id": "vocab-mx21m7ufvd21",
+          "word": "скАчу"
+        },
+        {
+          "id": "vocab-mx21l20jw5pj",
+          "word": "сОнет"
+        },
+        {
+          "id": "vocab-mx21gf2perr6",
+          "word": "сочЕтание"
+        },
+        {
+          "id": "vocab-mx21gu3twg8g",
+          "word": "утрАмбовать"
+        },
+        {
+          "id": "vocab-mx21oghowiwv",
+          "word": "утрАмбовать"
+        },
+        {
+          "id": "vocab-mx21g9zoibp5",
+          "word": "фИлология"
+        },
+        {
+          "id": "vocab-mx21iwxuc1uh",
+          "word": "целлОфановый"
+        },
+        {
+          "id": "vocab-mx21lerz7q9o",
+          "word": "цИкорий"
+        },
+        {
+          "id": "vocab-mx21j77and9z",
+          "word": "чечЕтка"
+        },
+        {
+          "id": "vocab-mx21mufzfvln",
+          "word": "чОпорный"
+        },
+        {
+          "id": "vocab-mx21gyre7tr1",
+          "word": "шЕлковый"
+        },
+        {
+          "id": "vocab-mx21hmwhvea4",
+          "word": "шЕренга"
+        },
+        {
+          "id": "vocab-mx21k3c29l7w",
+          "word": "шОк"
+        },
+        {
+          "id": "vocab-mx21i4o5jfol",
+          "word": "шОрох"
+        },
+        {
+          "id": "vocab-mx21mzp9u36v",
+          "word": "шОрох"
+        },
+        {
+          "id": "vocab-mx21i7a3y786",
+          "word": "шОссе"
+        }
+      ],
+      "orthoepyWords": []
     }
   }
 }
