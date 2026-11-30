@@ -247,9 +247,18 @@
                   "id": "physics-4-sub-1",
                   "name": "Волны",
                   "total": 62,
-                  "solved": 0,
+                  "solved": 18,
                   "input_max": 62,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mx3cl0xhjjbw",
+                      "url": "https://100points.ru/bank/ege/phys/task-17608/"
+                    },
+                    {
+                      "id": "fav-mx3craj8ulnl",
+                      "url": "https://100points.ru/bank/ege/phys/task-17595/"
+                    }
+                  ]
                 },
                 {
                   "id": "physics-4-sub-2",
@@ -272,12 +281,32 @@
                   "id": "physics-4-sub-3",
                   "name": "Гидростатика: закон Паскаля и сила Архимеда",
                   "total": 45,
-                  "solved": 5,
+                  "solved": 25,
                   "input_max": 45,
                   "favorites": [
                     {
                       "id": "fav-mwutiyafp1x1",
                       "url": "https://100points.ru/bank/ege/phys/task-73595/"
+                    },
+                    {
+                      "id": "fav-mx3b494j2dve",
+                      "url": "https://100points.ru/bank/ege/phys/task-73673/"
+                    },
+                    {
+                      "id": "fav-mx3bivhjnd2t",
+                      "url": "https://100points.ru/bank/ege/phys/task-74531/"
+                    },
+                    {
+                      "id": "fav-mx3bq2m7lir1",
+                      "url": "https://100points.ru/bank/ege/phys/task-123253/"
+                    },
+                    {
+                      "id": "fav-mx3bwj9wm2ah",
+                      "url": "https://100points.ru/bank/ege/phys/task-126989/"
+                    },
+                    {
+                      "id": "fav-mx3byqenlea1",
+                      "url": "https://100points.ru/bank/ege/phys/task-73569/"
                     }
                   ]
                 },
@@ -285,9 +314,14 @@
                   "id": "physics-4-sub-4",
                   "name": "Колебания",
                   "total": 58,
-                  "solved": 0,
+                  "solved": 30,
                   "input_max": 58,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mx3dcp3pgv8p",
+                      "url": "https://100points.ru/bank/ege/phys/task-74323/"
+                    }
+                  ]
                 }
               ],
               "subtopics_total": 189
@@ -303,9 +337,14 @@
                   "id": "physics-5-sub-1",
                   "name": "Динамика",
                   "total": 85,
-                  "solved": 0,
+                  "solved": 3,
                   "input_max": 85,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mx3f9oq5eald",
+                      "url": "https://100points.ru/bank/ege/phys/task-10097/"
+                    }
+                  ]
                 },
                 {
                   "id": "physics-5-sub-2",
@@ -1265,7 +1304,9 @@
         }
       ],
       "vocabularyWords": [],
-      "orthoepyWords": []
+      "orthoepyWords": [],
+      "compatibilityPhrases": [],
+      "pleonasmPhrases": []
     },
     "mathematics": {
       "id": "mathematics",
@@ -2139,7 +2180,9 @@
         }
       ],
       "vocabularyWords": [],
-      "orthoepyWords": []
+      "orthoepyWords": [],
+      "compatibilityPhrases": [],
+      "pleonasmPhrases": []
     },
     "informatics": {
       "id": "informatics",
@@ -2939,7 +2982,9 @@
         }
       ],
       "vocabularyWords": [],
-      "orthoepyWords": []
+      "orthoepyWords": [],
+      "compatibilityPhrases": [],
+      "pleonasmPhrases": []
     },
     "russian": {
       "id": "russian",
