@@ -337,12 +337,32 @@
                   "id": "physics-5-sub-1",
                   "name": "Динамика",
                   "total": 85,
-                  "solved": 3,
+                  "solved": 22,
                   "input_max": 85,
                   "favorites": [
                     {
                       "id": "fav-mx3f9oq5eald",
                       "url": "https://100points.ru/bank/ege/phys/task-10097/"
+                    },
+                    {
+                      "id": "fav-mx4ft85xz4gg",
+                      "url": "https://100points.ru/bank/ege/phys/task-17463/"
+                    },
+                    {
+                      "id": "fav-mx4gpz2jc2gi",
+                      "url": "https://100points.ru/bank/ege/phys/task-110549/"
+                    },
+                    {
+                      "id": "fav-mx4h0qj4bl5h",
+                      "url": "https://100points.ru/bank/ege/phys/task-123334/"
+                    },
+                    {
+                      "id": "fav-mx4h7l9ijd5z",
+                      "url": "https://100points.ru/bank/ege/phys/task-110179/"
+                    },
+                    {
+                      "id": "fav-mx4irxmst48u",
+                      "url": "https://100points.ru/bank/ege/phys/task-74740/"
                     }
                   ]
                 },
