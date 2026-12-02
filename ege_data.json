@@ -2293,7 +2293,7 @@
                   "id": "informatics-3-sub-1",
                   "name": "Задания на поиск и сортировку в базах данных",
                   "total": 168,
-                  "solved": 23,
+                  "solved": 34,
                   "input_max": 168,
                   "favorites": [
                     {
@@ -2307,6 +2307,10 @@
                     {
                       "id": "fav-mwxs0t4kvbrd",
                       "url": "https://100points.ru/bank/ege/informatics/task-121514/"
+                    },
+                    {
+                      "id": "fav-mx66op9kypyy",
+                      "url": "https://100points.ru/bank/ege/informatics/task-80907/"
                     }
                   ]
                 }
@@ -2324,7 +2328,7 @@
                   "id": "informatics-4-sub-1",
                   "name": "Задания на кодирование и декодирование информации",
                   "total": 174,
-                  "solved": 0,
+                  "solved": 4,
                   "input_max": 174,
                   "favorites": []
                 }
