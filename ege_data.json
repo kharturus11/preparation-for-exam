@@ -2328,9 +2328,18 @@
                   "id": "informatics-4-sub-1",
                   "name": "Задания на кодирование и декодирование информации",
                   "total": 174,
-                  "solved": 4,
+                  "solved": 24,
                   "input_max": 174,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mx7mgdkslz5n",
+                      "url": "https://100points.ru/bank/ege/informatics/task-66339/"
+                    },
+                    {
+                      "id": "fav-mx7o9npk2659",
+                      "url": "https://100points.ru/bank/ege/informatics/task-66417/"
+                    }
+                  ]
                 }
               ],
               "subtopics_total": 174
