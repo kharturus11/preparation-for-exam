@@ -3373,9 +3373,14 @@
                   "id": "russian-19-sub-1",
                   "name": "Знаки препинания в сложноподчиненном предложении",
                   "total": 232,
-                  "solved": 0,
+                  "solved": 125,
                   "input_max": 232,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mxal9l0ijery",
+                      "url": "https://100points.ru/bank/ege/rus/task-9293/"
+                    }
+                  ]
                 }
               ],
               "subtopics_total": 232
