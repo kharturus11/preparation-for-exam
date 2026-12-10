@@ -105,7 +105,7 @@
                 </div>
                 <div>
                     <span class="font-bold text-white">Синхронизация (ПК ⇄ Телефон):</span>
-                    <p class="text-gray-300 mt-0.5">Данные подгружаются из <code class="bg-gray-900 px-1.5 py-0.5 rounded text-blue-300">ege_data.json</code> и сохраняются локально. Для переноса прогресса используйте <strong>«Экспорт JSON»</strong> и <strong>«Импорт JSON»</strong>.</p>
+                    <p class="text-gray-300 mt-0.5">Данные подгружаются из <code class="bg-gray-900 px-1.5 py-0.5 rounded text-blue-300">ege_data.json</code> с учётом версии базы (<code class="bg-gray-900 px-1.5 py-0.5 rounded text-blue-300">updatedAt</code>) и сохраняются локально. Для переноса прогресса также доступны <strong>«Экспорт JSON»</strong> и <strong>«Импорт JSON»</strong>.</p>
                 </div>
             </div>
         </div>
@@ -346,55 +346,68 @@
                 .replace(/'/g, '&#039;');
         }
 
+        function getBaseVersion(data) {
+            if (!data) return '';
+            return String(data.updatedAt || data.version || '').trim();
+        }
+
         async function loadData() {
             try {
-                const response = await fetch('ege_data.json?t=' + Date.now());
+                const response = await fetch('ege_data.json?t=' + Date.now(), { cache: 'no-store' });
                 if (!response.ok) throw new Error('Не удалось загрузить ege_data.json');
                 const serverData = normalizeIds(await response.json());
+                const baseVersion = getBaseVersion(serverData);
 
                 const savedProgress = localStorage.getItem(STORAGE_KEY);
                 if (savedProgress) {
                     const savedState = JSON.parse(savedProgress);
-                    const solvedMap = savedState.solved || {};
-                    const favMap = savedState.favorites || {};
-                    const vocabMap = savedState.vocabulary || {};
-                    const orthoepyMap = savedState.orthoepy || {};
-                    const compatibilityMap = savedState.compatibility || {};
-                    const pleonasmMap = savedState.pleonasm || {};
+                    const savedVersion = String(savedState.baseVersion || '').trim();
 
-                    Object.keys(serverData.subjects).forEach(sKey => {
-                        const subj = serverData.subjects[sKey];
-                        if (vocabMap[sKey]) {
-                            subj.vocabularyWords = vocabMap[sKey];
-                        }
-                        if (orthoepyMap[sKey]) {
-                            subj.orthoepyWords = orthoepyMap[sKey];
-                        }
-                        if (compatibilityMap[sKey]) {
-                            subj.compatibilityPhrases = compatibilityMap[sKey];
-                        }
-                        if (pleonasmMap[sKey]) {
-                            subj.pleonasmPhrases = pleonasmMap[sKey];
-                        }
-                        if (subj.sections) {
-                            subj.sections.forEach(sec => {
-                                if (sec.tasks) {
-                                    sec.tasks.forEach(task => {
-                                        if (task.subtopics) {
-                                            task.subtopics.forEach(st => {
-                                                if (solvedMap[st.id] !== undefined) {
-                                                    st.solved = Math.max(0, Math.min(parseInt(solvedMap[st.id]) || 0, st.total));
-                                                }
-                                                if (favMap[st.id] !== undefined) {
-                                                    st.favorites = favMap[st.id];
-                                                }
-                                            });
-                                        }
-                                    });
-                                }
-                            });
-                        }
-                    });
+                    // Если в ege_data.json указана новая версия/метка обновления — берём свежие данные из файла
+                    if (savedVersion && baseVersion && savedVersion !== baseVersion) {
+                        localStorage.removeItem(STORAGE_KEY);
+                    } else {
+                        const solvedMap = savedState.solved || {};
+                        const favMap = savedState.favorites || {};
+                        const vocabMap = savedState.vocabulary || {};
+                        const orthoepyMap = savedState.orthoepy || {};
+                        const compatibilityMap = savedState.compatibility || {};
+                        const pleonasmMap = savedState.pleonasm || {};
+
+                        Object.keys(serverData.subjects).forEach(sKey => {
+                            const subj = serverData.subjects[sKey];
+                            if (Array.isArray(vocabMap[sKey]) && vocabMap[sKey].length > 0) {
+                                subj.vocabularyWords = vocabMap[sKey];
+                            }
+                            if (Array.isArray(orthoepyMap[sKey]) && orthoepyMap[sKey].length > 0) {
+                                subj.orthoepyWords = orthoepyMap[sKey];
+                            }
+                            if (Array.isArray(compatibilityMap[sKey]) && compatibilityMap[sKey].length > 0) {
+                                subj.compatibilityPhrases = compatibilityMap[sKey];
+                            }
+                            if (Array.isArray(pleonasmMap[sKey]) && pleonasmMap[sKey].length > 0) {
+                                subj.pleonasmPhrases = pleonasmMap[sKey];
+                            }
+                            if (subj.sections) {
+                                subj.sections.forEach(sec => {
+                                    if (sec.tasks) {
+                                        sec.tasks.forEach(task => {
+                                            if (task.subtopics) {
+                                                task.subtopics.forEach(st => {
+                                                    if (solvedMap[st.id] !== undefined) {
+                                                        st.solved = Math.max(0, Math.min(parseInt(solvedMap[st.id]) || 0, st.total));
+                                                    }
+                                                    if (Array.isArray(favMap[st.id]) && favMap[st.id].length > 0) {
+                                                        st.favorites = favMap[st.id];
+                                                    }
+                                                });
+                                            }
+                                        });
+                                    }
+                                });
+                            }
+                        });
+                    }
                 }
                 appData = serverData;
                 render();
@@ -419,9 +432,9 @@
                 orthoepyMap[sKey] = subj.orthoepyWords || [];
                 compatibilityMap[sKey] = subj.compatibilityPhrases || [];
                 pleonasmMap[sKey] = subj.pleonasmPhrases || [];
-                subj.sections.forEach(sec => {
-                    sec.tasks.forEach(task => {
-                        task.subtopics.forEach(st => {
+                (subj.sections || []).forEach(sec => {
+                    (sec.tasks || []).forEach(task => {
+                        (task.subtopics || []).forEach(st => {
                             solvedMap[st.id] = st.solved;
                             if (st.favorites && st.favorites.length > 0) {
                                 favMap[st.id] = st.favorites;
@@ -432,6 +445,7 @@
             });
 
             localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                baseVersion: getBaseVersion(appData),
                 solved: solvedMap,
                 favorites: favMap,
                 vocabulary: vocabMap,
