@@ -3560,6 +3560,10 @@
           "word": "бюллЕтень"
         },
         {
+          "id": "vocab-mxj39swdi3ie",
+          "word": "винЕгрет"
+        },
+        {
           "id": "vocab-mx21f1wddvlr",
           "word": "гАлактика"
         },
@@ -3588,6 +3592,10 @@
           "word": "интеллИгент"
         },
         {
+          "id": "vocab-mxj3g67ax7rh",
+          "word": "кАморка"
+        },
+        {
           "id": "vocab-mx21hq8f2wq4",
           "word": "кОлдун"
         },
@@ -3610,6 +3618,14 @@
         {
           "id": "vocab-mx21idnm3cdp",
           "word": "кОпошиться"
+        },
+        {
+          "id": "vocab-mxj38uklp0bp",
+          "word": "кОраллы"
+        },
+        {
+          "id": "vocab-mxj3duxpdmu7",
+          "word": "корифей"
         },
         {
           "id": "vocab-mx21n8t9ppoq",
@@ -3740,6 +3756,10 @@
           "word": "шЕренга"
         },
         {
+          "id": "vocab-mxj38ez8cowo",
+          "word": "шОв"
+        },
+        {
           "id": "vocab-mx21k3c29l7w",
           "word": "шОк"
         },
@@ -3754,6 +3774,10 @@
         {
           "id": "vocab-mx21i7a3y786",
           "word": "шОссе"
+        },
+        {
+          "id": "vocab-mxj3hyp38zfw",
+          "word": "эксперИмент"
         }
       ],
       "orthoepyWords": [
@@ -3788,6 +3812,10 @@
         {
           "id": "orth-mx22bb6dj358",
           "word": "дозИровать"
+        },
+        {
+          "id": "orth-mxj15j3rfb82",
+          "word": "дОсуха"
         },
         {
           "id": "orth-mx22mg18asl2",
@@ -3970,6 +3998,10 @@
           "word": "прИнял"
         },
         {
+          "id": "orth-mxj163gtf9sa",
+          "word": "прИняли"
+        },
+        {
           "id": "orth-mx22f5tz0gay",
           "word": "принятА"
         },
@@ -3994,6 +4026,10 @@
           "word": "сосредотОчение"
         },
         {
+          "id": "orth-mxj15ss9hks3",
+          "word": "танцОвщица"
+        },
+        {
           "id": "orth-mx22jvactaql",
           "word": "тУфля"
         },
@@ -4007,6 +4043,10 @@
         }
       ],
       "compatibilityPhrases": [
+        {
+          "id": "compat-mxj1n1n4k0xi",
+          "text": "большая часть времени"
+        },
         {
           "id": "compat-mx25civhl7hi",
           "text": "быстрый рост"
@@ -4040,6 +4080,10 @@
           "text": "иметь значение"
         },
         {
+          "id": "compat-mxj1on8iv3ri",
+          "text": "иметь ценность"
+        },
+        {
           "id": "compat-mx25g6cl9jz0",
           "text": "имеющиеся недостатки"
         },
@@ -4064,12 +4108,20 @@
           "text": "опасность миновала"
         },
         {
+          "id": "compat-mxj1nwkk1b7h",
+          "text": "осуществить мечту"
+        },
+        {
           "id": "compat-mx25fc09fo6f",
           "text": "отказаться наотрез"
         },
         {
           "id": "compat-mx25fi6xwlai",
           "text": "первостепенное значение"
+        },
+        {
+          "id": "compat-mxj1nk9cgdup",
+          "text": "побить рекорд"
         },
         {
           "id": "compat-mx25i2yjd8a6",
@@ -4084,12 +4136,20 @@
           "text": "произошел случай"
         },
         {
+          "id": "compat-mxj1od7k9bbo",
+          "text": "симпатизировать герою"
+        },
+        {
           "id": "compat-mx25cgig3428",
           "text": "стремительный рост"
         },
         {
           "id": "compat-mx25d82gdnxh",
           "text": "уделять внимание"
+        },
+        {
+          "id": "compat-mxj1orpbstx1",
+          "text": "цена поднимется"
         }
       ],
       "pleonasmPhrases": [
