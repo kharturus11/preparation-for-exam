@@ -1650,7 +1650,7 @@
                   "id": "mathematics-7-sub-2",
                   "name": "Показательные уравнения",
                   "total": 87,
-                  "solved": 0,
+                  "solved": 18,
                   "input_max": 87,
                   "favorites": []
                 },
@@ -1666,7 +1666,7 @@
                   "id": "mathematics-7-sub-4",
                   "name": "Дробно-рациональные уравнения",
                   "total": 28,
-                  "solved": 0,
+                  "solved": 10,
                   "input_max": 28,
                   "favorites": []
                 },
@@ -1674,7 +1674,7 @@
                   "id": "mathematics-7-sub-5",
                   "name": "Логарифмические уравнения",
                   "total": 102,
-                  "solved": 0,
+                  "solved": 14,
                   "input_max": 102,
                   "favorites": []
                 },
@@ -1682,7 +1682,7 @@
                   "id": "mathematics-7-sub-6",
                   "name": "Степенные уравнения",
                   "total": 32,
-                  "solved": 0,
+                  "solved": 10,
                   "input_max": 32,
                   "favorites": []
                 },
@@ -1690,7 +1690,7 @@
                   "id": "mathematics-7-sub-7",
                   "name": "Иррациональные уравнения",
                   "total": 63,
-                  "solved": 0,
+                  "solved": 12,
                   "input_max": 63,
                   "favorites": []
                 }
@@ -1708,17 +1708,35 @@
                   "id": "mathematics-8-sub-1",
                   "name": "Тригонометрические выражения",
                   "total": 147,
-                  "solved": 0,
+                  "solved": 24,
                   "input_max": 147,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mxkhbfnye6la",
+                      "url": "https://100points.ru/bank/ege/math/task-112866/"
+                    },
+                    {
+                      "id": "fav-mxkhx85mwx1x",
+                      "url": "https://100points.ru/bank/ege/math/task-16559/"
+                    },
+                    {
+                      "id": "fav-mxki01cbtvrr",
+                      "url": "https://100points.ru/bank/ege/math/task-16555/"
+                    }
+                  ]
                 },
                 {
                   "id": "mathematics-8-sub-2",
                   "name": "Степени и корни",
                   "total": 99,
-                  "solved": 0,
+                  "solved": 25,
                   "input_max": 99,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mxkjh7tb8iwv",
+                      "url": "https://100points.ru/bank/ege/math/task-112852/"
+                    }
+                  ]
                 },
                 {
                   "id": "mathematics-8-sub-3",
