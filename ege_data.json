@@ -1729,7 +1729,7 @@
                   "id": "mathematics-8-sub-2",
                   "name": "Степени и корни",
                   "total": 99,
-                  "solved": 25,
+                  "solved": 29,
                   "input_max": 99,
                   "favorites": [
                     {
@@ -1742,9 +1742,18 @@
                   "id": "mathematics-8-sub-3",
                   "name": "Логарифмические выражения",
                   "total": 89,
-                  "solved": 0,
+                  "solved": 31,
                   "input_max": 89,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mxlk7nxrejgd",
+                      "url": "https://100points.ru/bank/ege/math/task-17222/"
+                    },
+                    {
+                      "id": "fav-mxlkie3a25h1",
+                      "url": "https://100points.ru/bank/ege/math/task-118617/"
+                    }
+                  ]
                 }
               ],
               "subtopics_total": 335
@@ -1768,7 +1777,7 @@
                   "id": "mathematics-9-sub-2",
                   "name": "Геометрический смысл производной",
                   "total": 18,
-                  "solved": 0,
+                  "solved": 13,
                   "input_max": 18,
                   "favorites": []
                 },
@@ -1776,15 +1785,20 @@
                   "id": "mathematics-9-sub-3",
                   "name": "Анализ графика функции",
                   "total": 29,
-                  "solved": 0,
+                  "solved": 29,
                   "input_max": 29,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mxllhq6ege2k",
+                      "url": "https://100points.ru/bank/ege/math/task-62312/"
+                    }
+                  ]
                 },
                 {
                   "id": "mathematics-9-sub-4",
                   "name": "Анализ графика производной",
                   "total": 28,
-                  "solved": 0,
+                  "solved": 27,
                   "input_max": 28,
                   "favorites": []
                 }
@@ -1810,9 +1824,18 @@
                   "id": "mathematics-10-sub-2",
                   "name": "Дробно-линейная зависимость",
                   "total": 73,
-                  "solved": 0,
+                  "solved": 16,
                   "input_max": 73,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mxln0czqmv2o",
+                      "url": "https://100points.ru/bank/ege/math/task-62323/"
+                    },
+                    {
+                      "id": "fav-mxlnvjc5i3fa",
+                      "url": "https://100points.ru/bank/ege/math/task-114557/"
+                    }
+                  ]
                 },
                 {
                   "id": "mathematics-10-sub-3",
