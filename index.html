@@ -24,6 +24,22 @@
             }
         }
     </script>
+    <!-- MathJax for TeX/LaTeX formulas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            },
+            startup: {
+                typeset: false
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <!-- Inter Font -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -53,6 +69,10 @@
         }
         input[type=number] {
             -moz-appearance: textfield;
+        }
+        mjx-container {
+            overflow-x: auto;
+            max-width: 100%;
         }
     </style>
 </head>
@@ -185,6 +205,92 @@
         <p>ЕГЭ Трекер PRO 2027 • Синхронизация через ege_data.json и LocalStorage</p>
     </footer>
 
+    <!-- Physics Formula Modal -->
+    <div id="formula-modal" onclick="if(event.target === this) closeFormulaModal()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-cardBg border border-gray-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 relative">
+            <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-mono font-bold text-xs">
+                        f(x)
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white">Добавить формулу в подтему</h3>
+                        <p id="formula-modal-subtopic-name" class="text-[11px] text-gray-400 truncate max-w-[260px]"></p>
+                    </div>
+                </div>
+                <button onclick="closeFormulaModal()" class="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-gray-800 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label for="formula-label-input" class="block text-xs font-medium text-gray-300 mb-1">Название / подпись формулы (необязательно)</label>
+                    <input type="text" id="formula-label-input" placeholder="Центростремительное ускорение"
+                        onkeydown="if(event.key==='Enter') confirmAddFormula()"
+                        class="w-full bg-gray-900 border border-gray-700/80 rounded-xl px-3.5 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 transition">
+                </div>
+                <div>
+                    <label for="formula-tex-input" class="block text-xs font-medium text-gray-300 mb-1">Формула (LaTeX / TeX)</label>
+                    <input type="text" id="formula-tex-input" placeholder="a_n = \frac{v^2}{R}"
+                        oninput="updateFormulaLivePreview()"
+                        onkeydown="if(event.key==='Enter') confirmAddFormula()"
+                        class="w-full bg-gray-900 border border-gray-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 transition font-mono">
+                    <p class="text-[11px] text-gray-500 mt-1">Можно вводить просто <code class="text-gray-300">a_n = \frac{v^2}{R}</code> или в скобках <code class="text-gray-300">\(a_n = \frac{v^2}{R}\)</code>.</p>
+                </div>
+                <div class="bg-gray-900/90 border border-gray-800 rounded-xl p-3">
+                    <div class="text-[10px] uppercase tracking-wider text-gray-500 font-semibold mb-1">Предпросмотр</div>
+                    <div id="formula-live-preview" class="text-sm text-cyan-300 min-h-[28px] flex items-center">—</div>
+                </div>
+                <p id="formula-error" class="text-[11px] text-red-400 hidden">Введите формулу.</p>
+            </div>
+
+            <div class="flex justify-end space-x-2.5 pt-3 border-t border-gray-800">
+                <button onclick="closeFormulaModal()" class="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-semibold transition">Отмена</button>
+                <button onclick="confirmAddFormula()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold shadow-lg shadow-cyan-600/20 transition">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Physics Definition Modal -->
+    <div id="definition-modal" onclick="if(event.target === this) closeDefinitionModal()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-cardBg border border-gray-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 relative">
+            <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-violet-500/10 border border-violet-500/30 flex items-center justify-center text-violet-400 font-bold text-xs">
+                        Aa
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white">Добавить формулировку / определение</h3>
+                        <p id="definition-modal-subtopic-name" class="text-[11px] text-gray-400 truncate max-w-[260px]"></p>
+                    </div>
+                </div>
+                <button onclick="closeDefinitionModal()" class="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-gray-800 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="space-y-2">
+                <label for="definition-text-input" class="block text-xs font-medium text-gray-300">Термин ЗАГЛАВНЫМИ буквами и определение</label>
+                <textarea id="definition-text-input" rows="3" placeholder="ПЛЕЧО СИЛЫ — кратчайшее расстояние от оси вращения до линии действия силы"
+                    oninput="updateDefinitionLivePreview()"
+                    onkeydown="if(event.key==='Enter' && !event.shiftKey) { event.preventDefault(); confirmAddDefinition(); }"
+                    class="w-full bg-gray-900 border border-gray-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition"></textarea>
+                <p class="text-[11px] text-gray-500">Начните с названия ЗАГЛАВНЫМИ буквами — оно выделится цветом, а текст дальше останется обычным.</p>
+                <div class="bg-gray-900/90 border border-gray-800 rounded-xl p-3">
+                    <div class="text-[10px] uppercase tracking-wider text-gray-500 font-semibold mb-1">Предпросмотр</div>
+                    <div id="definition-live-preview" class="text-xs text-gray-300 leading-relaxed min-h-[24px]">—</div>
+                </div>
+                <p id="definition-error" class="text-[11px] text-red-400 hidden">Введите определение.</p>
+            </div>
+
+            <div class="flex justify-end space-x-2.5 pt-3 border-t border-gray-800">
+                <button onclick="closeDefinitionModal()" class="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-semibold transition">Отмена</button>
+                <button onclick="confirmAddDefinition()" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold shadow-lg shadow-violet-600/20 transition">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Custom Add Favorite Modal -->
     <div id="favorite-modal" onclick="if(event.target === this) closeFavoriteModal()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
         <div class="bg-cardBg border border-gray-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 relative">
@@ -302,6 +408,8 @@
         let sectionFilter = 'all';
         let searchQuery = '';
         let currentFavSubtopicId = null;
+        let currentFormulaSubtopicId = null;
+        let currentDefinitionSubtopicId = null;
 
         const STORAGE_KEY = 'ege_tracker_solved_progress_v3_2026';
 
@@ -320,6 +428,10 @@
                         (task.subtopics || []).forEach((st, i) => {
                             st.id = `${tid}-sub-${i + 1}`;
                             if (!st.favorites) st.favorites = [];
+                            if (sKey === 'physics') {
+                                if (!Array.isArray(st.formulas)) st.formulas = [];
+                                if (!Array.isArray(st.definitions)) st.definitions = [];
+                            }
                         });
                     });
                 });
@@ -346,6 +458,78 @@
                 .replace(/'/g, '&#039;');
         }
 
+        function typesetMath() {
+            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+                window.MathJax.typesetPromise().catch(err => console.warn('MathJax typeset error:', err));
+            }
+        }
+
+        function normalizeLatexExpression(rawExpr) {
+            let expr = String(rawExpr || '').trim();
+            if (expr.startsWith('$$') && expr.endsWith('$$') && expr.length > 4) {
+                expr = expr.slice(2, -2).trim();
+            } else if (expr.startsWith('\\[') && expr.endsWith('\\]') && expr.length > 4) {
+                expr = expr.slice(2, -2).trim();
+            } else if (expr.startsWith('\\(') && expr.endsWith('\\)') && expr.length > 4) {
+                expr = expr.slice(2, -2).trim();
+            } else if (expr.startsWith('$') && expr.endsWith('$') && expr.length > 2) {
+                expr = expr.slice(1, -1).trim();
+            }
+            return expr;
+        }
+
+        function renderFormulaMathHtml(rawExpr, displayBlock = false) {
+            const clean = normalizeLatexExpression(rawExpr);
+            if (!clean) return '';
+            const wrapped = displayBlock ? `$$${clean}$$` : `\\(${clean}\\)`;
+            return escapeHtml(wrapped);
+        }
+
+        function isUppercaseWordToken(token) {
+            let hasLetter = false;
+            for (let i = 0; i < token.length; i++) {
+                const ch = token[i];
+                if (ch !== ch.toLowerCase()) {
+                    hasLetter = true;
+                } else if (ch !== ch.toUpperCase()) {
+                    return false;
+                }
+            }
+            return hasLetter;
+        }
+
+        // Highlights leading uppercase term (e.g. "ПЛЕЧО СИЛЫ — определение...") and keeps rest in regular color
+        function formatDefinitionHtml(rawText) {
+            const text = String(rawText || '').trim();
+            if (!text) return '';
+
+            const tokens = text.split(/(\s+)/);
+            let upperPart = '';
+            let restIndex = 0;
+
+            for (let i = 0; i < tokens.length; i++) {
+                const tok = tokens[i];
+                if (!tok) continue;
+                if (/^\s+$/.test(tok)) {
+                    if (upperPart) upperPart += tok;
+                    continue;
+                }
+                if (isUppercaseWordToken(tok)) {
+                    upperPart += tok;
+                    restIndex = i + 1;
+                } else {
+                    break;
+                }
+            }
+
+            if (upperPart.trim()) {
+                const restText = tokens.slice(restIndex).join('');
+                return `<span class="text-violet-300 font-bold tracking-wide">${escapeHtml(upperPart.trim())}</span><span class="text-gray-200 font-normal">${escapeHtml(restText)}</span>`;
+            }
+
+            return `<span class="text-gray-200 font-normal">${escapeHtml(text)}</span>`;
+        }
+
         function getBaseVersion(data) {
             if (!data) return '';
             return String(data.updatedAt || data.version || '').trim();
@@ -369,6 +553,8 @@
                     } else {
                         const solvedMap = savedState.solved || {};
                         const favMap = savedState.favorites || {};
+                        const formulasMap = savedState.formulas || {};
+                        const definitionsMap = savedState.definitions || {};
                         const vocabMap = savedState.vocabulary || {};
                         const orthoepyMap = savedState.orthoepy || {};
                         const compatibilityMap = savedState.compatibility || {};
@@ -400,6 +586,14 @@
                                                     if (Array.isArray(favMap[st.id]) && favMap[st.id].length > 0) {
                                                         st.favorites = favMap[st.id];
                                                     }
+                                                    if (sKey === 'physics') {
+                                                        if (Array.isArray(formulasMap[st.id]) && formulasMap[st.id].length > 0) {
+                                                            st.formulas = formulasMap[st.id];
+                                                        }
+                                                        if (Array.isArray(definitionsMap[st.id]) && definitionsMap[st.id].length > 0) {
+                                                            st.definitions = definitionsMap[st.id];
+                                                        }
+                                                    }
                                                 });
                                             }
                                         });
@@ -421,6 +615,8 @@
             if (!appData) return;
             const solvedMap = {};
             const favMap = {};
+            const formulasMap = {};
+            const definitionsMap = {};
             const vocabMap = {};
             const orthoepyMap = {};
             const compatibilityMap = {};
@@ -439,6 +635,14 @@
                             if (st.favorites && st.favorites.length > 0) {
                                 favMap[st.id] = st.favorites;
                             }
+                            if (sKey === 'physics') {
+                                if (st.formulas && st.formulas.length > 0) {
+                                    formulasMap[st.id] = st.formulas;
+                                }
+                                if (st.definitions && st.definitions.length > 0) {
+                                    definitionsMap[st.id] = st.definitions;
+                                }
+                            }
                         });
                     });
                 });
@@ -448,12 +652,164 @@
                 baseVersion: getBaseVersion(appData),
                 solved: solvedMap,
                 favorites: favMap,
+                formulas: formulasMap,
+                definitions: definitionsMap,
                 vocabulary: vocabMap,
                 orthoepy: orthoepyMap,
                 compatibility: compatibilityMap,
                 pleonasm: pleonasmMap
             }));
             render();
+        }
+
+        // Physics Formula Modal & CRUD
+        function openFormulaModal(subtopicId) {
+            if (activeSubjectKey !== 'physics') return;
+            const st = findSubtopic(subtopicId);
+            if (!st) return;
+
+            currentFormulaSubtopicId = subtopicId;
+            document.getElementById('formula-modal-subtopic-name').innerText = st.name;
+            document.getElementById('formula-label-input').value = '';
+            document.getElementById('formula-tex-input').value = '';
+            document.getElementById('formula-error').classList.add('hidden');
+            updateFormulaLivePreview();
+
+            document.getElementById('formula-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => document.getElementById('formula-tex-input').focus(), 50);
+        }
+
+        function closeFormulaModal() {
+            currentFormulaSubtopicId = null;
+            document.getElementById('formula-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function updateFormulaLivePreview() {
+            const texVal = document.getElementById('formula-tex-input').value.trim();
+            const previewEl = document.getElementById('formula-live-preview');
+            if (!texVal) {
+                previewEl.innerHTML = '<span class="text-gray-500 text-xs">Введите формулу, чтобы увидеть вид</span>';
+                return;
+            }
+            previewEl.innerHTML = renderFormulaMathHtml(texVal, false);
+            typesetMath();
+        }
+
+        function confirmAddFormula() {
+            if (!currentFormulaSubtopicId) return;
+            const labelInput = document.getElementById('formula-label-input');
+            const texInput = document.getElementById('formula-tex-input');
+            const errEl = document.getElementById('formula-error');
+
+            const rawExpr = texInput.value.trim();
+            if (!rawExpr) {
+                errEl.classList.remove('hidden');
+                texInput.focus();
+                return;
+            }
+
+            const st = findSubtopic(currentFormulaSubtopicId);
+            if (!st) return;
+            if (!Array.isArray(st.formulas)) st.formulas = [];
+
+            st.formulas.push({
+                id: genId('form'),
+                label: labelInput.value.trim(),
+                latex: normalizeLatexExpression(rawExpr)
+            });
+
+            closeFormulaModal();
+            saveState();
+            showToast("Формула добавлена в подтему и блок!");
+        }
+
+        function removeFormula(subtopicId, formulaId) {
+            const st = findSubtopic(subtopicId);
+            if (!st || !Array.isArray(st.formulas)) return;
+            st.formulas = st.formulas.filter(f => f.id !== formulaId);
+            saveState();
+            showToast("Формула удалена");
+        }
+
+        // Physics Definition Modal & CRUD
+        function openDefinitionModal(subtopicId) {
+            if (activeSubjectKey !== 'physics') return;
+            const st = findSubtopic(subtopicId);
+            if (!st) return;
+
+            currentDefinitionSubtopicId = subtopicId;
+            document.getElementById('definition-modal-subtopic-name').innerText = st.name;
+            document.getElementById('definition-text-input').value = '';
+            document.getElementById('definition-error').classList.add('hidden');
+            updateDefinitionLivePreview();
+
+            document.getElementById('definition-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => document.getElementById('definition-text-input').focus(), 50);
+        }
+
+        function closeDefinitionModal() {
+            currentDefinitionSubtopicId = null;
+            document.getElementById('definition-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function updateDefinitionLivePreview() {
+            const rawText = document.getElementById('definition-text-input').value.trim();
+            const previewEl = document.getElementById('definition-live-preview');
+            if (!rawText) {
+                previewEl.innerHTML = '<span class="text-gray-500">Введите термин ЗАГЛАВНЫМИ буквами и определение</span>';
+                return;
+            }
+            previewEl.innerHTML = formatDefinitionHtml(rawText);
+        }
+
+        function confirmAddDefinition() {
+            if (!currentDefinitionSubtopicId) return;
+            const inputEl = document.getElementById('definition-text-input');
+            const errEl = document.getElementById('definition-error');
+            const text = inputEl.value.trim();
+
+            if (!text) {
+                errEl.classList.remove('hidden');
+                inputEl.focus();
+                return;
+            }
+
+            const st = findSubtopic(currentDefinitionSubtopicId);
+            if (!st) return;
+            if (!Array.isArray(st.definitions)) st.definitions = [];
+
+            st.definitions.push({
+                id: genId('def'),
+                text: text
+            });
+
+            closeDefinitionModal();
+            saveState();
+            showToast("Определение добавлено в подтему и блок!");
+        }
+
+        function removeDefinition(subtopicId, defId) {
+            const st = findSubtopic(subtopicId);
+            if (!st || !Array.isArray(st.definitions)) return;
+            st.definitions = st.definitions.filter(d => d.id !== defId);
+            saveState();
+            showToast("Определение удалено");
+        }
+
+        function formatPleonasmText(phraseStr) {
+            const tokens = phraseStr.split(/(\s+)/);
+            return tokens.map(token => {
+                if (!token) return '';
+                if (/^\s+$/.test(token)) return escapeHtml(token);
+                if (isUppercaseWordToken(token)) {
+                    return `<span class="line-through text-rose-400/90 decoration-rose-400 decoration-2 font-semibold">${escapeHtml(token)}</span>`;
+                }
+                return escapeHtml(token);
+            }).join('');
         }
 
         // Custom Modal for Adding Favorites with scroll lock
@@ -601,31 +957,6 @@
             showToast("Плеоназм удалён");
         }
 
-        function isUppercaseWordToken(token) {
-            let hasLetter = false;
-            for (let i = 0; i < token.length; i++) {
-                const ch = token[i];
-                if (ch !== ch.toLowerCase()) {
-                    hasLetter = true;
-                } else if (ch !== ch.toUpperCase()) {
-                    return false;
-                }
-            }
-            return hasLetter;
-        }
-
-        function formatPleonasmText(phraseStr) {
-            const tokens = phraseStr.split(/(\s+)/);
-            return tokens.map(token => {
-                if (!token) return '';
-                if (/^\s+$/.test(token)) return escapeHtml(token);
-                if (isUppercaseWordToken(token)) {
-                    return `<span class="line-through text-rose-400/90 decoration-rose-400 decoration-2 font-semibold">${escapeHtml(token)}</span>`;
-                }
-                return escapeHtml(token);
-            }).join('');
-        }
-
         // Vocabulary Words management inside Russian Task 9
         function addVocabularyWord() {
             const inputElem = document.getElementById('vocab-word-input');
@@ -712,7 +1043,11 @@
         // Global ESC key handler for custom modals
         window.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
-                if (!document.getElementById('favorite-modal').classList.contains('hidden')) {
+                if (!document.getElementById('formula-modal').classList.contains('hidden')) {
+                    closeFormulaModal();
+                } else if (!document.getElementById('definition-modal').classList.contains('hidden')) {
+                    closeDefinitionModal();
+                } else if (!document.getElementById('favorite-modal').classList.contains('hidden')) {
                     closeFavoriteModal();
                 } else if (!document.getElementById('modal').classList.contains('hidden')) {
                     closeModal();
@@ -756,7 +1091,7 @@
         }
 
         function resetAllProgress() {
-            if (confirm("Сбросить весь прогресс, избранное и все словари?")) {
+            if (confirm("Сбросить весь прогресс, избранное, формулы, определения и словари?")) {
                 localStorage.removeItem(STORAGE_KEY);
                 loadData();
                 showToast("Прогресс сброшен");
@@ -853,13 +1188,18 @@
 
             let existingTask = targetSection.tasks.find(t => t.number === taskNum);
 
+            const baseSubtopic = {
+                name: subtopicName,
+                total: subtopicTotal,
+                solved: 0,
+                favorites: [],
+                ...(activeSubjectKey === 'physics' ? { formulas: [], definitions: [] } : {})
+            };
+
             if (existingTask) {
                 existingTask.subtopics.push({
                     id: genId(`${existingTask.id}-sub`),
-                    name: subtopicName,
-                    total: subtopicTotal,
-                    solved: 0,
-                    favorites: []
+                    ...baseSubtopic
                 });
             } else {
                 const newTaskId = genId(`${activeSubjectKey}-${taskNum}`);
@@ -870,10 +1210,7 @@
                     subtopics: [
                         {
                             id: `${newTaskId}-sub-1`,
-                            name: subtopicName,
-                            total: subtopicTotal,
-                            solved: 0,
-                            favorites: []
+                            ...baseSubtopic
                         }
                     ]
                 });
@@ -973,11 +1310,23 @@
                 if (sectionFilter !== 'all' && sec.name !== sectionFilter) return;
 
                 sec.tasks.forEach(task => {
-                    const filteredSubtopics = (task.subtopics || []).filter(st => 
-                        st.name.toLowerCase().includes(searchQuery) || 
-                        task.title.toLowerCase().includes(searchQuery) ||
-                        (`Задание №${task.number}`).toLowerCase().includes(searchQuery)
-                    );
+                    const filteredSubtopics = (task.subtopics || []).filter(st => {
+                        const inBasic = st.name.toLowerCase().includes(searchQuery) || 
+                            task.title.toLowerCase().includes(searchQuery) ||
+                            (`Задание №${task.number}`).toLowerCase().includes(searchQuery);
+                        if (inBasic) return true;
+                        if (activeSubjectKey === 'physics') {
+                            const inFormulas = (st.formulas || []).some(f =>
+                                (f.label || '').toLowerCase().includes(searchQuery) ||
+                                (f.latex || '').toLowerCase().includes(searchQuery)
+                            );
+                            const inDefs = (st.definitions || []).some(d =>
+                                (d.text || '').toLowerCase().includes(searchQuery)
+                            );
+                            return inFormulas || inDefs;
+                        }
+                        return false;
+                    });
 
                     if (searchQuery && filteredSubtopics.length === 0) return;
 
@@ -985,9 +1334,29 @@
 
                     let taskTotal = 0;
                     let taskSolved = 0;
+                    const aggregatedFormulas = [];
+                    const aggregatedDefinitions = [];
+
                     (task.subtopics || []).forEach(st => {
                         taskTotal += st.total;
                         taskSolved += st.solved;
+
+                        if (activeSubjectKey === 'physics') {
+                            (st.formulas || []).forEach(f => {
+                                aggregatedFormulas.push({
+                                    ...f,
+                                    subtopicId: st.id,
+                                    subtopicName: st.name
+                                });
+                            });
+                            (st.definitions || []).forEach(d => {
+                                aggregatedDefinitions.push({
+                                    ...d,
+                                    subtopicId: st.id,
+                                    subtopicName: st.name
+                                });
+                            });
+                        }
                     });
 
                     let taskPct = taskTotal > 0 ? ((taskSolved / taskTotal) * 100).toFixed(1) : "0.0";
@@ -1030,20 +1399,84 @@
                                 </details>
                             `;
                         }
+
+                        // Physics formulas & definitions inside subtopic
+                        let physicsSubtopicNotesHtml = '';
+                        if (activeSubjectKey === 'physics') {
+                            const stFormulas = st.formulas || [];
+                            const stDefinitions = st.definitions || [];
+
+                            let fItemsHtml = '';
+                            if (stFormulas.length > 0) {
+                                fItemsHtml = stFormulas.map(f => `
+                                    <div class="flex items-center justify-between gap-2 bg-gray-900/90 border border-cyan-500/20 px-3 py-2 rounded-xl text-xs">
+                                        <div class="min-w-0 flex-grow">
+                                            ${f.label ? `<div class="text-[11px] text-cyan-300/90 font-medium mb-0.5">${escapeHtml(f.label)}</div>` : ''}
+                                            <div class="text-white text-sm">${renderFormulaMathHtml(f.latex, false)}</div>
+                                        </div>
+                                        <button onclick="removeFormula('${st.id}', '${f.id}')" class="text-gray-500 hover:text-red-400 transition shrink-0" title="Удалить формулу">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                        </button>
+                                    </div>
+                                `).join('');
+                            }
+
+                            let dItemsHtml = '';
+                            if (stDefinitions.length > 0) {
+                                dItemsHtml = stDefinitions.map(d => `
+                                    <div class="flex items-start justify-between gap-2 bg-gray-900/90 border border-violet-500/20 px-3 py-2 rounded-xl text-xs">
+                                        <div class="leading-relaxed flex-grow">${formatDefinitionHtml(d.text)}</div>
+                                        <button onclick="removeDefinition('${st.id}', '${d.id}')" class="text-gray-500 hover:text-red-400 transition shrink-0 mt-0.5" title="Удалить определение">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                        </button>
+                                    </div>
+                                `).join('');
+                            }
+
+                            if (stFormulas.length > 0 || stDefinitions.length > 0) {
+                                physicsSubtopicNotesHtml = `
+                                    <div class="mt-2.5 space-y-2 pl-3 border-l-2 border-cyan-500/30">
+                                        ${stFormulas.length > 0 ? `
+                                            <div class="space-y-1.5">
+                                                <div class="text-[10px] uppercase tracking-wider font-semibold text-cyan-400">Формулы подтемы (${stFormulas.length})</div>
+                                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${fItemsHtml}</div>
+                                            </div>
+                                        ` : ''}
+                                        ${stDefinitions.length > 0 ? `
+                                            <div class="space-y-1.5">
+                                                <div class="text-[10px] uppercase tracking-wider font-semibold text-violet-400">Определения подтемы (${stDefinitions.length})</div>
+                                                <div class="space-y-1.5">${dItemsHtml}</div>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }
+                        }
+
+                        const physicsActionButtons = activeSubjectKey === 'physics' ? `
+                            <button onclick="openFormulaModal('${st.id}')" class="px-2 py-0.5 rounded-md bg-cyan-950/50 hover:bg-cyan-600 text-cyan-300 hover:text-white text-[10px] font-semibold transition border border-cyan-500/30" title="Добавить формулу в подтему">
+                                + Формула
+                            </button>
+                            <button onclick="openDefinitionModal('${st.id}')" class="px-2 py-0.5 rounded-md bg-violet-950/50 hover:bg-violet-600 text-violet-300 hover:text-white text-[10px] font-semibold transition border border-violet-500/30" title="Добавить формулировку или определение">
+                                + Определение
+                            </button>
+                        ` : '';
                         
                         subtopicsRows += `
                             <div class="px-6 py-3.5 border-t border-gray-800/60 hover:bg-cardHover/40 transition flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                                <div class="flex-grow pr-4">
+                                <div class="flex-grow pr-4 w-full">
                                     <div class="flex flex-wrap items-center gap-2">
                                         <span class="text-xs sm:text-sm font-medium text-gray-200">${st.name}</span>
                                         <button onclick="openFavoriteModal('${st.id}')" class="px-2 py-0.5 rounded-md bg-gray-800 hover:bg-blue-600 text-gray-400 hover:text-white text-[10px] font-semibold transition border border-gray-700" title="Добавить задание в избранное">
                                             + В избранное
                                         </button>
+                                        ${physicsActionButtons}
                                     </div>
                                     ${favsListHtml}
+                                    ${physicsSubtopicNotesHtml}
                                 </div>
                                 
-                                <div class="flex items-center space-x-6 w-full md:w-auto justify-between md:justify-end">
+                                <div class="flex items-center space-x-6 w-full md:w-auto justify-between md:justify-end shrink-0">
                                     <div class="text-xs text-gray-400 w-20 text-right">
                                         <span class="text-white font-semibold">${st.total}</span> шт.
                                     </div>
@@ -1066,6 +1499,74 @@
                             </div>
                         `;
                     });
+
+                    // Parent block aggregated section for Physics (all formulas & definitions from subtopics)
+                    let physicsBlockSummaryHtml = '';
+                    if (activeSubjectKey === 'physics' && (aggregatedFormulas.length > 0 || aggregatedDefinitions.length > 0)) {
+                        const blockFormulasHtml = aggregatedFormulas.length > 0 ? `
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-2">
+                                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                                    <span class="text-xs font-bold text-cyan-300">Все формулы блока «${escapeHtml(task.title)}» (${aggregatedFormulas.length})</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                                    ${aggregatedFormulas.map(f => `
+                                        <div class="bg-gray-900/90 border border-cyan-500/25 rounded-xl p-3 flex flex-col justify-between gap-2">
+                                            <div>
+                                                <div class="flex items-center justify-between gap-2 mb-1">
+                                                    <span class="text-[10px] text-gray-400 truncate">${escapeHtml(f.subtopicName)}</span>
+                                                    <button onclick="removeFormula('${f.subtopicId}', '${f.id}')" class="text-gray-500 hover:text-red-400 transition shrink-0" title="Удалить формулу">
+                                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                                    </button>
+                                                </div>
+                                                ${f.label ? `<div class="text-xs font-semibold text-cyan-200 mb-1">${escapeHtml(f.label)}</div>` : ''}
+                                            </div>
+                                            <div class="text-white text-sm pt-1 border-t border-gray-800/80">
+                                                ${renderFormulaMathHtml(f.latex, false)}
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : '';
+
+                        const blockDefinitionsHtml = aggregatedDefinitions.length > 0 ? `
+                            <div class="space-y-2 ${aggregatedFormulas.length > 0 ? 'pt-3 border-t border-gray-800/70' : ''}">
+                                <div class="flex items-center space-x-2">
+                                    <span class="w-2 h-2 rounded-full bg-violet-400"></span>
+                                    <span class="text-xs font-bold text-violet-300">Все формулировки и определения блока «${escapeHtml(task.title)}» (${aggregatedDefinitions.length})</span>
+                                </div>
+                                <div class="space-y-2">
+                                    ${aggregatedDefinitions.map(d => `
+                                        <div class="bg-gray-900/90 border border-violet-500/25 rounded-xl px-3.5 py-2.5 flex items-start justify-between gap-3">
+                                            <div class="space-y-1 flex-grow">
+                                                <div class="text-[10px] text-gray-400">${escapeHtml(d.subtopicName)}</div>
+                                                <div class="text-xs sm:text-sm leading-relaxed">${formatDefinitionHtml(d.text)}</div>
+                                            </div>
+                                            <button onclick="removeDefinition('${d.subtopicId}', '${d.id}')" class="text-gray-500 hover:text-red-400 transition shrink-0 mt-0.5" title="Удалить определение">
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                            </button>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : '';
+
+                        physicsBlockSummaryHtml = `
+                            <div class="px-6 py-3.5 bg-cyan-950/10 border-t border-gray-800/80">
+                                <details open class="group bg-gray-900/50 border border-gray-800 rounded-xl overflow-hidden">
+                                    <summary class="px-4 py-2.5 text-xs font-semibold text-white cursor-pointer flex items-center justify-between hover:bg-gray-900/80 transition select-none">
+                                        <span>Шпаргалка блока: формулы (${aggregatedFormulas.length}) и определения (${aggregatedDefinitions.length})</span>
+                                        <svg class="w-4 h-4 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                                    </summary>
+                                    <div class="p-4 border-t border-gray-800 space-y-4">
+                                        ${blockFormulasHtml}
+                                        ${blockDefinitionsHtml}
+                                    </div>
+                                </details>
+                            </div>
+                        `;
+                    }
 
                     // Integrated Orthoepy Words section strictly inside Russian Task 4
                     let russianTask4OrthoepyHtml = '';
@@ -1183,12 +1684,12 @@
                                         <summary class="px-4 py-2.5 text-xs font-semibold text-gray-300 cursor-pointer flex items-center justify-between hover:bg-gray-900/80 transition select-none">
                                             <span>Раскрыть словарик «Лексическая сочетаемость» (${compatList.length} шт. • по алфавиту)</span>
                                             <svg class="w-4 h-4 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
-                                        </summary>
-                                        <div class="p-3 border-t border-gray-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                                            ${compatItemsHtml}
-                                        </div>
-                                    </details>
-                                </div>
+                                    </summary>
+                                    <div class="p-3 border-t border-gray-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                                        ${compatItemsHtml}
+                                    </div>
+                                </details>
+                            </div>
 
                                 <!-- Dictionary 2: Pleonasms -->
                                 <div class="space-y-3 pt-4 border-t border-gray-800/60">
@@ -1213,12 +1714,11 @@
                                         <summary class="px-4 py-2.5 text-xs font-semibold text-gray-300 cursor-pointer flex items-center justify-between hover:bg-gray-900/80 transition select-none">
                                             <span>Раскрыть словарик «Плеоназмы» (${pleonList.length} шт. • по алфавиту)</span>
                                             <svg class="w-4 h-4 text-gray-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
-                                        </summary>
-                                        <div class="p-3 border-t border-gray-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                                            ${pleonItemsHtml}
-                                        </div>
-                                    </details>
-                                </div>
+                                    </summary>
+                                    <div class="p-3 border-t border-gray-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                                        ${pleonItemsHtml}
+                                    </div>
+                                </details>
                             </div>
                         `;
                     }
@@ -1300,6 +1800,7 @@
                                 <div class="text-right pr-6">РЕШЕНО / ПРОЦЕНТ</div>
                             </div>
                             ${subtopicsRows}
+                            ${physicsBlockSummaryHtml}
                             ${russianTask4OrthoepyHtml}
                             ${russianTask6LexicalHtml}
                             ${russianTask9VocabHtml}
@@ -1326,6 +1827,8 @@
                     </div>
                 `;
             }
+
+            typesetMath();
         }
 
         window.onload = function() {
