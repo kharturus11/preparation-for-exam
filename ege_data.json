@@ -337,7 +337,7 @@
                   "id": "physics-5-sub-1",
                   "name": "Динамика",
                   "total": 85,
-                  "solved": 22,
+                  "solved": 35,
                   "input_max": 85,
                   "favorites": [
                     {
@@ -363,6 +363,22 @@
                     {
                       "id": "fav-mx4irxmst48u",
                       "url": "https://100points.ru/bank/ege/phys/task-74740/"
+                    },
+                    {
+                      "id": "fav-mxn9oqajw80z",
+                      "url": "https://100points.ru/bank/ege/phys/task-17699/"
+                    },
+                    {
+                      "id": "fav-mxnabce2iv5t",
+                      "url": "https://100points.ru/bank/ege/phys/task-17701/"
+                    },
+                    {
+                      "id": "fav-mxnanyj216z1",
+                      "url": "https://100points.ru/bank/ege/phys/task-17703/"
+                    },
+                    {
+                      "id": "fav-mxnbgmdv6yz5",
+                      "url": "https://100points.ru/bank/ege/phys/task-110631/"
                     }
                   ]
                 },
@@ -370,9 +386,14 @@
                   "id": "physics-5-sub-2",
                   "name": "Законы сохранения",
                   "total": 14,
-                  "solved": 0,
+                  "solved": 3,
                   "input_max": 14,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mxnc0wgbw7dv",
+                      "url": "https://100points.ru/bank/ege/phys/task-73778/"
+                    }
+                  ]
                 },
                 {
                   "id": "physics-5-sub-3",
