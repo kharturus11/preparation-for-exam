@@ -53,6 +53,26 @@
                       "id": "form-mxnk2pf82c4x",
                       "label": "",
                       "latex": "x=x_{0}+v_{0x}t+\\frac{a_{x}t^{2}}{2}"
+                    },
+                    {
+                      "id": "form-mxoca1n7ae8l",
+                      "label": "",
+                      "latex": "V_y = V_{0y} + g_y t"
+                    },
+                    {
+                      "id": "form-mxocanwpxwrm",
+                      "label": "",
+                      "latex": "V_x = V_{0x} + a_x t"
+                    },
+                    {
+                      "id": "form-mxocbu73xnfj",
+                      "label": "",
+                      "latex": "v = \\omega R"
+                    },
+                    {
+                      "id": "form-mxodwo0bbtgl",
+                      "label": "",
+                      "latex": "\\omega = 2\\pi \\nu"
                     }
                   ],
                   "definitions": []
@@ -74,7 +94,13 @@
                   "solved": 11,
                   "input_max": 14,
                   "favorites": [],
-                  "formulas": [],
+                  "formulas": [
+                    {
+                      "id": "form-mxoe4r111e3v",
+                      "label": "",
+                      "latex": "v_{\\text{ср}} = \\frac{S_{\\text{общ}}}{t_{\\text{общ}}}"
+                    }
+                  ],
                   "definitions": []
                 },
                 {
@@ -127,7 +153,23 @@
                       "url": "https://100points.ru/bank/ege/phys/task-17532/"
                     }
                   ],
-                  "formulas": [],
+                  "formulas": [
+                    {
+                      "id": "form-mxoeegqnbefv",
+                      "label": "Первая космическая скорость",
+                      "latex": "v_1 = \\sqrt{\\frac{GM}{R}} = \\sqrt{gR}"
+                    },
+                    {
+                      "id": "form-mxoegf5h7onh",
+                      "label": "",
+                      "latex": "g = G \\frac{M}{R^2}"
+                    },
+                    {
+                      "id": "form-mxoehos5q1ln",
+                      "label": "",
+                      "latex": "F = G \\frac{m_1 \\cdot m_2}{r^2}"
+                    }
+                  ],
                   "definitions": []
                 },
                 {
@@ -162,7 +204,13 @@
                       "url": "https://100points.ru/bank/ege/phys/task-73853/"
                     }
                   ],
-                  "formulas": [],
+                  "formulas": [
+                    {
+                      "id": "form-mxog32ng0io4",
+                      "label": "",
+                      "latex": "T = \\frac{2\\pi r}{v}"
+                    }
+                  ],
                   "definitions": []
                 },
                 {
@@ -211,7 +259,13 @@
                   "solved": 14,
                   "input_max": 54,
                   "favorites": [],
-                  "formulas": [],
+                  "formulas": [
+                    {
+                      "id": "form-mxog68trgphs",
+                      "label": "",
+                      "latex": "\\Delta p = F \\Delta t"
+                    }
+                  ],
                   "definitions": []
                 },
                 {
@@ -249,7 +303,13 @@
                       "url": "https://100points.ru/bank/ege/phys/task-74010/"
                     }
                   ],
-                  "formulas": [],
+                  "formulas": [
+                    {
+                      "id": "form-mxog9i7y7ncu",
+                      "label": "",
+                      "latex": "E_{\\text{п}} = \\frac{kx^2}{2}"
+                    }
+                  ],
                   "definitions": []
                 },
                 {
@@ -272,7 +332,23 @@
                       "url": "https://100points.ru/bank/ege/phys/task-74244/"
                     }
                   ],
-                  "formulas": [],
+                  "formulas": [
+                    {
+                      "id": "form-mxogb5zu2adr",
+                      "label": "",
+                      "latex": "A = F \\cdot s \\cdot \\cos\\alpha"
+                    },
+                    {
+                      "id": "form-mxogccxowczq",
+                      "label": "",
+                      "latex": "P_{\\text{ср}} = \\frac{A}{t}"
+                    },
+                    {
+                      "id": "form-mxogf3no25up",
+                      "label": "",
+                      "latex": "A = E_{\\text{к2}} - E_{\\text{к1}}"
+                    }
+                  ],
                   "definitions": []
                 }
               ],
@@ -320,8 +396,19 @@
                       "url": "https://100points.ru/bank/ege/phys/task-126984/"
                     }
                   ],
-                  "formulas": [],
-                  "definitions": []
+                  "formulas": [
+                    {
+                      "id": "form-mxoggejpsb2o",
+                      "label": "",
+                      "latex": "p = \\frac{F}{S}"
+                    }
+                  ],
+                  "definitions": [
+                    {
+                      "id": "def-mxogiee02yt2",
+                      "text": "ПЛЕЧО СИЛЫ – это кратчайшее расстояние от выбранной точки (перпендикуляр) до линии действия силы."
+                    }
+                  ]
                 },
                 {
                   "id": "physics-4-sub-3",
@@ -355,8 +442,19 @@
                       "url": "https://100points.ru/bank/ege/phys/task-73569/"
                     }
                   ],
-                  "formulas": [],
-                  "definitions": []
+                  "formulas": [
+                    {
+                      "id": "form-mxogj9tl2kox",
+                      "label": "",
+                      "latex": "p = p_0 + \\rho g h"
+                    }
+                  ],
+                  "definitions": [
+                    {
+                      "id": "def-mxogkguf8sqv",
+                      "text": "По закону Архимеда выталкивающая сила равна весу вытесненнной жидкости"
+                    }
+                  ]
                 },
                 {
                   "id": "physics-4-sub-4",
@@ -438,12 +536,20 @@
                   "id": "physics-5-sub-2",
                   "name": "Законы сохранения",
                   "total": 14,
-                  "solved": 3,
+                  "solved": 10,
                   "input_max": 14,
                   "favorites": [
                     {
                       "id": "fav-mxnc0wgbw7dv",
                       "url": "https://100points.ru/bank/ege/phys/task-73778/"
+                    },
+                    {
+                      "id": "fav-mxovx3rng0w5",
+                      "url": "https://100points.ru/bank/ege/phys/task-2312/"
+                    },
+                    {
+                      "id": "fav-mxovxklv48g6",
+                      "url": "https://100points.ru/bank/ege/phys/task-17717/"
                     }
                   ],
                   "formulas": [],
@@ -453,9 +559,18 @@
                   "id": "physics-5-sub-3",
                   "name": "Кинематика",
                   "total": 62,
-                  "solved": 0,
+                  "solved": 19,
                   "input_max": 62,
-                  "favorites": [],
+                  "favorites": [
+                    {
+                      "id": "fav-mxovxsf9r2sg",
+                      "url": "https://100points.ru/bank/ege/phys/task-10053/"
+                    },
+                    {
+                      "id": "fav-mxovy2ch7g6k",
+                      "url": "https://100points.ru/bank/ege/phys/task-73674/"
+                    }
+                  ],
                   "formulas": [],
                   "definitions": []
                 },
@@ -463,9 +578,14 @@
                   "id": "physics-5-sub-4",
                   "name": "Колебания и волны",
                   "total": 51,
-                  "solved": 0,
+                  "solved": 6,
                   "input_max": 51,
-                  "favorites": [],
+                  "favorites": [
+                    {
+                      "id": "fav-mxovyc1urdpl",
+                      "url": "https://100points.ru/bank/ege/phys/task-110540/"
+                    }
+                  ],
                   "formulas": [],
                   "definitions": []
                 },
