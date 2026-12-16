@@ -468,7 +468,23 @@
                       "url": "https://100points.ru/bank/ege/phys/task-74323/"
                     }
                   ],
-                  "formulas": [],
+                  "formulas": [
+                    {
+                      "id": "form-mxppl66847px",
+                      "label": "",
+                      "latex": "T = 2\\pi\\sqrt{\\frac{m}{k}}"
+                    },
+                    {
+                      "id": "form-mxppmehg5hoe",
+                      "label": "",
+                      "latex": "T = \\frac{t}{N}"
+                    },
+                    {
+                      "id": "form-mxppnr87e5z7",
+                      "label": "",
+                      "latex": "T = 2\\pi\\sqrt{\\frac{l}{g}}"
+                    }
+                  ],
                   "definitions": []
                 }
               ],
@@ -530,7 +546,28 @@
                     }
                   ],
                   "formulas": [],
-                  "definitions": []
+                  "definitions": [
+                    {
+                      "id": "def-mxppqz34hmii",
+                      "text": "АПОГЕЙ – наиболее удаленная от Земли точка орбиты Луны или спутника."
+                    },
+                    {
+                      "id": "def-mxpprfpqdfi6",
+                      "text": "ПЕРИГЕЙ – ближайшая к Земле точка орбиты."
+                    },
+                    {
+                      "id": "def-mxppuzr1jt9h",
+                      "text": "ЭЛЛИПТИЧЕСКАЯ ОРБИТА – это замкнутая траектория движения одного тела вокруг другого, имеющая форму эллипса."
+                    },
+                    {
+                      "id": "def-mxppxesn2q3j",
+                      "text": "ВЫИГРВШ В СИЛЕ определяется как отношение часа груза к приложенной силе."
+                    },
+                    {
+                      "id": "def-mxppy7qddttx",
+                      "text": "Выигрыш в силе в 3 раза означает проигрыш в расстоянии в 3 раза."
+                    }
+                  ]
                 },
                 {
                   "id": "physics-5-sub-2",
@@ -552,7 +589,13 @@
                       "url": "https://100points.ru/bank/ege/phys/task-17717/"
                     }
                   ],
-                  "formulas": [],
+                  "formulas": [
+                    {
+                      "id": "form-mxptg70k5wh7",
+                      "label": "",
+                      "latex": "Q = \\Delta E_{\\text{кин}} = E_{\\text{кин}1} - E_{\\text{кин}2}"
+                    }
+                  ],
                   "definitions": []
                 },
                 {
@@ -572,7 +615,16 @@
                     }
                   ],
                   "formulas": [],
-                  "definitions": []
+                  "definitions": [
+                    {
+                      "id": "def-mxpti379cakk",
+                      "text": "Если присутствует сила сопротивления воздуха, полная механическая энергия не сохраняется."
+                    },
+                    {
+                      "id": "def-mxptklfeb3k6",
+                      "text": "ВСЕ УВЕЛИЧИВАЮЩАЯСЯ СИЛА означает, что модуль равнодействующей силы непрерывно растёт."
+                    }
+                  ]
                 },
                 {
                   "id": "physics-5-sub-4",
