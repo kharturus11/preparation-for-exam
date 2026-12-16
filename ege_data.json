@@ -53,26 +53,6 @@
                       "id": "form-mxnk2pf82c4x",
                       "label": "",
                       "latex": "x=x_{0}+v_{0x}t+\\frac{a_{x}t^{2}}{2}"
-                    },
-                    {
-                      "id": "form-mxoca1n7ae8l",
-                      "label": "",
-                      "latex": "V_y = V_{0y} + g_y t"
-                    },
-                    {
-                      "id": "form-mxocanwpxwrm",
-                      "label": "",
-                      "latex": "V_x = V_{0x} + a_x t"
-                    },
-                    {
-                      "id": "form-mxocbu73xnfj",
-                      "label": "",
-                      "latex": "v = \\omega R"
-                    },
-                    {
-                      "id": "form-mxodwo0bbtgl",
-                      "label": "",
-                      "latex": "\\omega = 2\\pi \\nu"
                     }
                   ],
                   "definitions": []
@@ -581,11 +561,11 @@
                       "url": "https://100points.ru/bank/ege/phys/task-73778/"
                     },
                     {
-                      "id": "fav-mxovx3rng0w5",
+                      "id": "fav-mxor6w9pscx3",
                       "url": "https://100points.ru/bank/ege/phys/task-2312/"
                     },
                     {
-                      "id": "fav-mxovxklv48g6",
+                      "id": "fav-mxorf9o35y12",
                       "url": "https://100points.ru/bank/ege/phys/task-17717/"
                     }
                   ],
@@ -606,11 +586,11 @@
                   "input_max": 62,
                   "favorites": [
                     {
-                      "id": "fav-mxovxsf9r2sg",
+                      "id": "fav-mxose7u39qzo",
                       "url": "https://100points.ru/bank/ege/phys/task-10053/"
                     },
                     {
-                      "id": "fav-mxovy2ch7g6k",
+                      "id": "fav-mxotnl06abj1",
                       "url": "https://100points.ru/bank/ege/phys/task-73674/"
                     }
                   ],
@@ -634,7 +614,7 @@
                   "input_max": 51,
                   "favorites": [
                     {
-                      "id": "fav-mxovyc1urdpl",
+                      "id": "fav-mxout1tfa0mi",
                       "url": "https://100points.ru/bank/ege/phys/task-110540/"
                     }
                   ],
@@ -2825,17 +2805,35 @@
                   "id": "informatics-5-sub-1",
                   "name": "Двоичные преобразования",
                   "total": 74,
-                  "solved": 8,
+                  "solved": 19,
                   "input_max": 74,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mxq5qt4nbzbz",
+                      "url": "https://100points.ru/bank/ege/informatics/task-81337/"
+                    },
+                    {
+                      "id": "fav-mxq6d0ol8f90",
+                      "url": "https://100points.ru/bank/ege/informatics/task-81264/"
+                    },
+                    {
+                      "id": "fav-mxq7immdabgq",
+                      "url": "https://100points.ru/bank/ege/informatics/task-81239/"
+                    }
+                  ]
                 },
                 {
                   "id": "informatics-5-sub-2",
                   "name": "Другие системы счисления",
                   "total": 61,
-                  "solved": 0,
+                  "solved": 6,
                   "input_max": 61,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mxq8wn4wfh69",
+                      "url": "https://100points.ru/bank/ege/informatics/task-81236/"
+                    }
+                  ]
                 },
                 {
                   "id": "informatics-5-sub-3",
