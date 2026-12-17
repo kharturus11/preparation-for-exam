@@ -2826,12 +2826,20 @@
                   "id": "informatics-5-sub-2",
                   "name": "Другие системы счисления",
                   "total": 61,
-                  "solved": 6,
+                  "solved": 13,
                   "input_max": 61,
                   "favorites": [
                     {
                       "id": "fav-mxq8wn4wfh69",
                       "url": "https://100points.ru/bank/ege/informatics/task-81236/"
+                    },
+                    {
+                      "id": "fav-mxrn7xy3kwnv",
+                      "url": "https://100points.ru/bank/ege/informatics/task-81490/"
+                    },
+                    {
+                      "id": "fav-mxroee5aioqw",
+                      "url": "https://100points.ru/bank/ege/informatics/task-81366/"
                     }
                   ]
                 },
@@ -2839,7 +2847,7 @@
                   "id": "informatics-5-sub-3",
                   "name": "Десятичные преобразования",
                   "total": 18,
-                  "solved": 0,
+                  "solved": 1,
                   "input_max": 18,
                   "favorites": []
                 }
