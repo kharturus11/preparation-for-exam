@@ -3872,9 +3872,30 @@
                   "id": "russian-20-sub-1",
                   "name": "Знаки препинания в сложных предложениях с разными видами связи",
                   "total": 108,
-                  "solved": 0,
+                  "solved": 70,
                   "input_max": 108,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mxt1mzrisx7h",
+                      "url": "https://100points.ru/bank/ege/rus/task-94249/"
+                    },
+                    {
+                      "id": "fav-mxt1t2ehm0g3",
+                      "url": "https://100points.ru/bank/ege/rus/task-95032/"
+                    },
+                    {
+                      "id": "fav-mxt2jqh4mjqc",
+                      "url": "https://100points.ru/bank/ege/rus/task-94789/"
+                    },
+                    {
+                      "id": "fav-mxt3ba7ubf4c",
+                      "url": "https://100points.ru/bank/ege/rus/task-94546/"
+                    },
+                    {
+                      "id": "fav-mxt3sse6ur6d",
+                      "url": "https://100points.ru/bank/ege/rus/task-94870/"
+                    }
+                  ]
                 }
               ],
               "subtopics_total": 108
