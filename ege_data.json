@@ -2250,15 +2250,28 @@
                   "id": "mathematics-10-sub-3",
                   "name": "Квадратичная зависимость",
                   "total": 70,
-                  "solved": 0,
+                  "solved": 18,
                   "input_max": 70,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mxui7r6lvmng",
+                      "url": "https://100points.ru/bank/ege/math/task-114550/"
+                    },
+                    {
+                      "id": "fav-mxuiml9ayvmn",
+                      "url": "https://100points.ru/bank/ege/math/task-114523/"
+                    },
+                    {
+                      "id": "fav-mxuj4v7ffszx",
+                      "url": "https://100points.ru/bank/ege/math/task-113966/"
+                    }
+                  ]
                 },
                 {
                   "id": "mathematics-10-sub-4",
                   "name": "Степенная зависимость",
                   "total": 44,
-                  "solved": 0,
+                  "solved": 8,
                   "input_max": 44,
                   "favorites": []
                 },
