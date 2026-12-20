@@ -2224,9 +2224,9 @@
                 {
                   "id": "mathematics-10-sub-1",
                   "name": "Тригонометрические выражения",
-                  "total": 1,
-                  "solved": 0,
-                  "input_max": 1,
+                  "total": 3,
+                  "solved": 3,
+                  "input_max": 3,
                   "favorites": []
                 },
                 {
@@ -2279,7 +2279,7 @@
                   "id": "mathematics-10-sub-5",
                   "name": "Показательная зависимость",
                   "total": 15,
-                  "solved": 0,
+                  "solved": 4,
                   "input_max": 15,
                   "favorites": []
                 },
@@ -2287,7 +2287,7 @@
                   "id": "mathematics-10-sub-6",
                   "name": "Логарифмическая зависимость",
                   "total": 18,
-                  "solved": 0,
+                  "solved": 3,
                   "input_max": 18,
                   "favorites": []
                 }
