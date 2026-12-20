@@ -2305,25 +2305,44 @@
                   "id": "mathematics-11-sub-1",
                   "name": "Задачи на движение по воде",
                   "total": 25,
-                  "solved": 0,
+                  "solved": 6,
                   "input_max": 25,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mxvnt4ofppfm",
+                      "url": "https://100points.ru/bank/ege/math/task-17125/"
+                    },
+                    {
+                      "id": "fav-mxvo6hfd4282",
+                      "url": "https://100points.ru/bank/ege/math/task-1518/"
+                    }
+                  ]
                 },
                 {
                   "id": "mathematics-11-sub-2",
                   "name": "Задачи на среднюю скорость",
                   "total": 41,
-                  "solved": 0,
+                  "solved": 8,
                   "input_max": 41,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mxvoikhstj31",
+                      "url": "https://100points.ru/bank/ege/math/task-105125/"
+                    }
+                  ]
                 },
                 {
                   "id": "mathematics-11-sub-3",
                   "name": "Задачи на работу",
                   "total": 62,
-                  "solved": 0,
+                  "solved": 10,
                   "input_max": 62,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-mxvpiaam4hz1",
+                      "url": "https://100points.ru/bank/ege/math/task-105003/"
+                    }
+                  ]
                 },
                 {
                   "id": "mathematics-11-sub-4",
