@@ -540,12 +540,12 @@
                       "text": "ЭЛЛИПТИЧЕСКАЯ ОРБИТА – это замкнутая траектория движения одного тела вокруг другого, имеющая форму эллипса."
                     },
                     {
-                      "id": "def-mxppxesn2q3j",
-                      "text": "ВЫИГРВШ В СИЛЕ определяется как отношение часа груза к приложенной силе."
-                    },
-                    {
                       "id": "def-mxppy7qddttx",
                       "text": "Выигрыш в силе в 3 раза означает проигрыш в расстоянии в 3 раза."
+                    },
+                    {
+                      "id": "def-mxxj5hn94mg0",
+                      "text": "ВЫИГРЫШВ СИЛЕ определяется как отношение веса груза к приложенной силе."
                     }
                   ]
                 },
@@ -610,12 +610,24 @@
                   "id": "physics-5-sub-4",
                   "name": "Колебания и волны",
                   "total": 51,
-                  "solved": 6,
+                  "solved": 12,
                   "input_max": 51,
                   "favorites": [
                     {
                       "id": "fav-mxout1tfa0mi",
                       "url": "https://100points.ru/bank/ege/phys/task-110540/"
+                    },
+                    {
+                      "id": "fav-mxxi9ioabq7o",
+                      "url": "https://100points.ru/bank/ege/phys/task-111240/"
+                    },
+                    {
+                      "id": "fav-mxxih5lppzgw",
+                      "url": "https://100points.ru/bank/ege/phys/task-110577/"
+                    },
+                    {
+                      "id": "fav-mxxj0gdxxor2",
+                      "url": "https://100points.ru/bank/ege/phys/task-110551/"
                     }
                   ],
                   "formulas": [],
@@ -625,9 +637,26 @@
                   "id": "physics-5-sub-5",
                   "name": "Статика и гидростатика",
                   "total": 18,
-                  "solved": 0,
+                  "solved": 7,
                   "input_max": 18,
-                  "favorites": [],
+                  "favorites": [
+                    {
+                      "id": "fav-mxxj6wj0z36n",
+                      "url": "https://100points.ru/bank/ege/phys/task-2964/"
+                    },
+                    {
+                      "id": "fav-mxxjj6r5yznj",
+                      "url": "https://100points.ru/bank/ege/phys/task-110633/"
+                    },
+                    {
+                      "id": "fav-mxxkn6tfcwy0",
+                      "url": "https://100points.ru/bank/ege/phys/task-10082/"
+                    },
+                    {
+                      "id": "fav-mxxla0bn856o",
+                      "url": "https://100points.ru/bank/ege/phys/task-10055/"
+                    }
+                  ],
                   "formulas": [],
                   "definitions": []
                 }
