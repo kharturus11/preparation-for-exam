@@ -674,9 +674,18 @@
                   "id": "physics-6-sub-1",
                   "name": "Динамика",
                   "total": 44,
-                  "solved": 0,
+                  "solved": 16,
                   "input_max": 44,
-                  "favorites": [],
+                  "favorites": [
+                    {
+                      "id": "fav-mxyhf4er6216",
+                      "url": "https://100points.ru/bank/ege/phys/task-4326/"
+                    },
+                    {
+                      "id": "fav-mxyiy7cj023t",
+                      "url": "https://100points.ru/bank/ege/phys/task-5201/"
+                    }
+                  ],
                   "formulas": [],
                   "definitions": []
                 },
@@ -684,7 +693,7 @@
                   "id": "physics-6-sub-2",
                   "name": "Законы сохранения",
                   "total": 12,
-                  "solved": 0,
+                  "solved": 6,
                   "input_max": 12,
                   "favorites": [],
                   "formulas": [],
