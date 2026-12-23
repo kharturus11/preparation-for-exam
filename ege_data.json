@@ -544,8 +544,8 @@
                       "text": "Выигрыш в силе в 3 раза означает проигрыш в расстоянии в 3 раза."
                     },
                     {
-                      "id": "def-mxxj5hn94mg0",
-                      "text": "ВЫИГРЫШВ СИЛЕ определяется как отношение веса груза к приложенной силе."
+                      "id": "def-my0hnlnjstm7",
+                      "text": "ВЫИГРЫШ В СИЛЕ определяется как отношение веса груза к приложенной силе."
                     }
                   ]
                 },
@@ -2917,9 +2917,18 @@
                   "id": "informatics-5-sub-3",
                   "name": "Десятичные преобразования",
                   "total": 18,
-                  "solved": 1,
+                  "solved": 11,
                   "input_max": 18,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-my0cezwbemt0",
+                      "url": "https://100points.ru/bank/ege/informatics/task-81488/"
+                    },
+                    {
+                      "id": "fav-my0fm0j99rr9",
+                      "url": "https://100points.ru/bank/ege/informatics/task-81354/"
+                    }
+                  ]
                 }
               ],
               "subtopics_total": 153
