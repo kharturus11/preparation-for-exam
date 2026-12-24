@@ -2944,9 +2944,22 @@
                   "id": "informatics-6-sub-1",
                   "name": "Циклические программы для исполнителя Черепаха",
                   "total": 150,
-                  "solved": 0,
+                  "solved": 15,
                   "input_max": 150,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-my1w1kc40062",
+                      "url": "https://100points.ru/bank/ege/informatics/task-81703/"
+                    },
+                    {
+                      "id": "fav-my1xa8ri2o7h",
+                      "url": "https://100points.ru/bank/ege/informatics/task-81514/"
+                    },
+                    {
+                      "id": "fav-my1xsouxgmki",
+                      "url": "https://100points.ru/bank/ege/informatics/task-81513/"
+                    }
+                  ]
                 }
               ],
               "subtopics_total": 150
