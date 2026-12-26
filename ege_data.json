@@ -2373,12 +2373,20 @@
                   "id": "mathematics-11-sub-3",
                   "name": "Задачи на работу",
                   "total": 62,
-                  "solved": 10,
+                  "solved": 17,
                   "input_max": 62,
                   "favorites": [
                     {
                       "id": "fav-mxvpiaam4hz1",
                       "url": "https://100points.ru/bank/ege/math/task-105003/"
+                    },
+                    {
+                      "id": "fav-my4uwouwdcm7",
+                      "url": "https://100points.ru/bank/ege/math/task-104996/"
+                    },
+                    {
+                      "id": "fav-my4v5kze5e7y",
+                      "url": "https://100points.ru/bank/ege/math/task-22758/"
                     }
                   ]
                 },
@@ -2386,15 +2394,24 @@
                   "id": "mathematics-11-sub-4",
                   "name": "Задачи на проценты, сплавы, смеси, концентрацию",
                   "total": 65,
-                  "solved": 0,
+                  "solved": 15,
                   "input_max": 65,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-my4x3q37k8qc",
+                      "url": "https://100points.ru/bank/ege/math/task-17225/"
+                    },
+                    {
+                      "id": "fav-my4xmh3h9g68",
+                      "url": "https://100points.ru/bank/ege/math/task-131435/"
+                    }
+                  ]
                 },
                 {
                   "id": "mathematics-11-sub-5",
                   "name": "Задачи на движение по прямой",
                   "total": 53,
-                  "solved": 0,
+                  "solved": 5,
                   "input_max": 53,
                   "favorites": []
                 }
