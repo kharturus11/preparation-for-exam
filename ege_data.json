@@ -2411,9 +2411,30 @@
                   "id": "mathematics-11-sub-5",
                   "name": "Задачи на движение по прямой",
                   "total": 53,
-                  "solved": 5,
+                  "solved": 25,
                   "input_max": 53,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-my5p8e2z3vyn",
+                      "url": "https://100points.ru/bank/ege/math/task-132817/"
+                    },
+                    {
+                      "id": "fav-my5pnv8fw64p",
+                      "url": "https://100points.ru/bank/ege/math/task-105029/"
+                    },
+                    {
+                      "id": "fav-my5qfljhlirh",
+                      "url": "https://100points.ru/bank/ege/math/task-11728/"
+                    },
+                    {
+                      "id": "fav-my5r713ynrgf",
+                      "url": "https://100points.ru/bank/ege/math/task-131378/"
+                    },
+                    {
+                      "id": "fav-my5s1cqjnfw1",
+                      "url": "https://100points.ru/bank/ege/math/task-132765/"
+                    }
+                  ]
                 }
               ],
               "subtopics_total": 246
@@ -2429,7 +2450,7 @@
                   "id": "mathematics-12-sub-1",
                   "name": "Прямая (линейная функция)",
                   "total": 23,
-                  "solved": 0,
+                  "solved": 10,
                   "input_max": 23,
                   "favorites": []
                 },
@@ -2437,7 +2458,7 @@
                   "id": "mathematics-12-sub-2",
                   "name": "Парабола (квадратичная функция)",
                   "total": 28,
-                  "solved": 0,
+                  "solved": 2,
                   "input_max": 28,
                   "favorites": []
                 },
