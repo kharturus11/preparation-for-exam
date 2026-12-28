@@ -703,9 +703,22 @@
                   "id": "physics-6-sub-3",
                   "name": "Кинематика",
                   "total": 38,
-                  "solved": 0,
+                  "solved": 17,
                   "input_max": 38,
-                  "favorites": [],
+                  "favorites": [
+                    {
+                      "id": "fav-my7qwnysfbp8",
+                      "url": "https://100points.ru/bank/ege/phys/task-130107/"
+                    },
+                    {
+                      "id": "fav-my7r98pabehy",
+                      "url": "https://100points.ru/bank/ege/phys/task-5292/"
+                    },
+                    {
+                      "id": "fav-my7rg9ckl49i",
+                      "url": "https://100points.ru/bank/ege/phys/task-74793/"
+                    }
+                  ],
                   "formulas": [],
                   "definitions": []
                 },
@@ -713,9 +726,18 @@
                   "id": "physics-6-sub-4",
                   "name": "Колебания и волны",
                   "total": 22,
-                  "solved": 0,
+                  "solved": 15,
                   "input_max": 22,
-                  "favorites": [],
+                  "favorites": [
+                    {
+                      "id": "fav-my7se5yymxln",
+                      "url": "https://100points.ru/bank/ege/phys/task-74429/"
+                    },
+                    {
+                      "id": "fav-my7smq03isus",
+                      "url": "https://100points.ru/bank/ege/phys/task-74611/"
+                    }
+                  ],
                   "formulas": [],
                   "definitions": []
                 },
@@ -723,9 +745,22 @@
                   "id": "physics-6-sub-5",
                   "name": "Статика и гидростатика",
                   "total": 23,
-                  "solved": 0,
+                  "solved": 23,
                   "input_max": 23,
-                  "favorites": [],
+                  "favorites": [
+                    {
+                      "id": "fav-my7t0ohi63ur",
+                      "url": "https://100points.ru/bank/ege/phys/task-123352/"
+                    },
+                    {
+                      "id": "fav-my7t43mhpd3c",
+                      "url": "https://100points.ru/bank/ege/phys/task-123351/"
+                    },
+                    {
+                      "id": "fav-my7tra4cohd2",
+                      "url": "https://100points.ru/bank/ege/phys/task-73597/"
+                    }
+                  ],
                   "formulas": [],
                   "definitions": []
                 }
