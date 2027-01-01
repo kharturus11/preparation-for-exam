@@ -3052,9 +3052,34 @@
                   "id": "informatics-7-sub-1",
                   "name": "Хранение и передача изображений",
                   "total": 81,
-                  "solved": 0,
+                  "solved": 32,
                   "input_max": 81,
-                  "favorites": []
+                  "favorites": [
+                    {
+                      "id": "fav-myaars596a5o",
+                      "url": "https://100points.ru/bank/ege/informatics/task-67019/"
+                    },
+                    {
+                      "id": "fav-mybd8r46vg4g",
+                      "url": "https://100points.ru/bank/ege/informatics/task-67042/"
+                    },
+                    {
+                      "id": "fav-mybe70jpkidd",
+                      "url": "https://100points.ru/bank/ege/informatics/task-127807/"
+                    },
+                    {
+                      "id": "fav-mybfacleqw1y",
+                      "url": "https://100points.ru/bank/ege/informatics/task-66979/"
+                    },
+                    {
+                      "id": "fav-mybg0lp5eqse",
+                      "url": "https://100points.ru/bank/ege/informatics/task-67057/"
+                    },
+                    {
+                      "id": "fav-mybgynpkwuhr",
+                      "url": "https://100points.ru/bank/ege/informatics/task-129079/"
+                    }
+                  ]
                 },
                 {
                   "id": "informatics-7-sub-2",
@@ -4218,6 +4243,10 @@
           "word": "афОризм"
         },
         {
+          "id": "vocab-myct6sy46bzw",
+          "word": "бЕрлога"
+        },
+        {
           "id": "vocab-mx21kz5u1jl4",
           "word": "брошЮра"
         },
@@ -4244,6 +4273,10 @@
         {
           "id": "vocab-mx21olin5qqa",
           "word": "деклАрация"
+        },
+        {
+          "id": "vocab-myct8oohg7zg",
+          "word": "дОлина"
         },
         {
           "id": "vocab-mx21fss95k76",
@@ -4290,8 +4323,8 @@
           "word": "кОраллы"
         },
         {
-          "id": "vocab-mxj3duxpdmu7",
-          "word": "корифей"
+          "id": "vocab-mycrkgj260ct",
+          "word": "кОрифей"
         },
         {
           "id": "vocab-mx21n8t9ppoq",
@@ -4346,12 +4379,20 @@
           "word": "подрАжание"
         },
         {
+          "id": "vocab-mycrywr22nxz",
+          "word": "пОролон"
+        },
+        {
           "id": "vocab-mx21g350si04",
           "word": "порОсль"
         },
         {
-          "id": "vocab-mx21mp55dc4i",
-          "word": "порОсль"
+          "id": "vocab-myctj9k025d0",
+          "word": "прожОрливый"
+        },
+        {
+          "id": "vocab-mycrv5om5iii",
+          "word": "рАвнина"
         },
         {
           "id": "vocab-mx21j3qyivv7",
@@ -4364,6 +4405,18 @@
         {
           "id": "vocab-mx21ipz5lzih",
           "word": "рОсток"
+        },
+        {
+          "id": "vocab-mycsncwsy53q",
+          "word": "сАрафан"
+        },
+        {
+          "id": "vocab-myct14byy7od",
+          "word": "свИрель"
+        },
+        {
+          "id": "vocab-mycsp2ryfy2w",
+          "word": "сертИфикат"
         },
         {
           "id": "vocab-mx21jnnrmf7a",
@@ -4386,8 +4439,8 @@
           "word": "сочЕтание"
         },
         {
-          "id": "vocab-mx21gu3twg8g",
-          "word": "утрАмбовать"
+          "id": "vocab-mycs11igs88d",
+          "word": "стИпендия"
         },
         {
           "id": "vocab-mx21oghowiwv",
@@ -4406,16 +4459,16 @@
           "word": "цИкорий"
         },
         {
+          "id": "vocab-mycsoaan6bqu",
+          "word": "чащОба"
+        },
+        {
           "id": "vocab-mx21j77and9z",
           "word": "чечЕтка"
         },
         {
           "id": "vocab-mx21mufzfvln",
           "word": "чОпорный"
-        },
-        {
-          "id": "vocab-mx21gyre7tr1",
-          "word": "шЕлковый"
         },
         {
           "id": "vocab-mx21hmwhvea4",
@@ -4428,10 +4481,6 @@
         {
           "id": "vocab-mx21k3c29l7w",
           "word": "шОк"
-        },
-        {
-          "id": "vocab-mx21i4o5jfol",
-          "word": "шОрох"
         },
         {
           "id": "vocab-mx21mzp9u36v",
@@ -4494,6 +4543,10 @@
         {
           "id": "orth-mx22em7rwwyq",
           "word": "зАнял"
+        },
+        {
+          "id": "orth-mycqptrivem0",
+          "word": "зАняло"
         },
         {
           "id": "orth-mx22bnjkjgc2",
@@ -4572,15 +4625,15 @@
           "word": "нажИвший"
         },
         {
+          "id": "orth-mycqs2gskz1m",
+          "word": "накренИтся"
+        },
+        {
           "id": "orth-mx22dhp2y44h",
           "word": "налитА"
         },
         {
           "id": "orth-mx22fb7hzjb8",
-          "word": "намЕрение"
-        },
-        {
-          "id": "orth-mx22kf75m0se",
           "word": "намЕрение"
         },
         {
@@ -4642,6 +4695,10 @@
         {
           "id": "orth-mx22ma27ce4z",
           "word": "послАла"
+        },
+        {
+          "id": "orth-mycr15vjlja1",
+          "word": "пОчестей"
         },
         {
           "id": "orth-mx22ggoz75yx",
@@ -4814,6 +4871,10 @@
           "text": "уделять внимание"
         },
         {
+          "id": "compat-mycrde8xi1f4",
+          "text": "умывать руки (снимать с себя ответственность)"
+        },
+        {
           "id": "compat-mxj1orpbstx1",
           "text": "цена поднимется"
         }
@@ -4822,6 +4883,10 @@
         {
           "id": "pleon-mx25ej6jvi2l",
           "text": "ВЕДУЩИЙ лейтмотив (от немецкого \"ведущий мотив\")"
+        },
+        {
+          "id": "pleon-mycr81wnz8vp",
+          "text": "ВЫДАЮЩИЙСЯ корифей (корифей – выдающийся деятель в какой-либо области)"
         },
         {
           "id": "pleon-mx25hs0dpqeu",
